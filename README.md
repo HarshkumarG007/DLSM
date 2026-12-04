@@ -18,7 +18,7 @@
 ---
 
 ### 🚀 Immediate Access & Quick Links
-- 🌐 **Live Web Application (Streamlit Community Cloud):** **[dlsm-research.streamlit.app](https://dlsm-research.streamlit.app/)** *(All 11 interactive research modules live with zero installation required)*
+- 🌐 **Live Web Application (Streamlit Community Cloud):** **[dlsm-research.streamlit.app](https://dlsm-research.streamlit.app/)** *(All 12 interactive research modules live with zero installation required)*
 - 📄 **Academic Research Manuscript:** Read full text at [`docs/JOURNAL_ARTICLE.md`](docs/JOURNAL_ARTICLE.md) or compile IEEE/Nature-styled PDF via [`docs/latex/manuscript.tex`](docs/latex/manuscript.tex)
 - 📦 **Preprint Submission Package & Metadata:** [`docs/latex/dlsm_preprint_package.zip`](docs/latex/dlsm_preprint_package.zip) with arXiv / medRxiv / TechRxiv dossier in [`docs/latex/PREPRINT_SUBMISSION_METADATA.md`](docs/latex/PREPRINT_SUBMISSION_METADATA.md)
 - 🛡️ **Comprehensive Red-Team Security Assessment:** [`docs/RED_TEAM_REPORT.md`](docs/RED_TEAM_REPORT.md) *(Full attack surface audit, 13 security regression invariants passing)*
@@ -71,7 +71,7 @@ Every aspect of DLSM is governed by formal engineering specifications, architect
 | **Technical Methodology** | [`docs/methodology.md`](docs/methodology.md) | Mathematical derivations for all 8 domain-engineered features and latent SVD projection. | Statisticians | ✅ Verified |
 | **Model Cards** | [`docs/model_card.md`](docs/model_card.md) | Comprehensive ML model cards detailing inputs, training conditions, hyperparameter bounds, and metrics. | MLOps Engineers | ✅ Verified |
 | **Limitations & Threat Model** | [`docs/limitations.md`](docs/limitations.md) | Statistical threats (unmeasured confounding, cross-sectional design, ecological fallacy) and mitigations. | Ethics & Research Boards| ✅ Verified |
-| **Interactive Dashboard** | [`app/dashboard.py`](app/dashboard.py) | Full-featured 11-page Streamlit portal delivering interactive simulations, SHAP plots, and phenotype explorer. | End Users, Researchers | ✅ Live Public App |
+| **Interactive Dashboard** | [`app/dashboard.py`](app/dashboard.py) | Full-featured 12-page Streamlit portal delivering interactive simulations, SHAP radar charts, ablation validation, and phenotype explorer. | End Users, Researchers | ✅ Live Public App |
 | **Automated Pytest Suite** | [`tests/unit/`](tests/unit/), [`tests/security/`](tests/security/) | 33 automated unit and security regression tests verifying schemas, ML pipelines, API, CLI, Docker, and privacy controls. | CI/CD Pipelines | ✅ 33/33 Passing (100%) |
 
 
@@ -323,7 +323,7 @@ flowchart TD
     end
 
     subgraph P8 ["Phase 8: Interactive Streamlit Portal"]
-        SHAP & MED --> UI[Streamlit Research Portal<br/>11 Modules / Cached Artifacts<br/>Instantaneous Sub-200ms Transitions]
+        SHAP & MED --> UI[Streamlit Research Portal<br/>12 Modules / Cached Artifacts<br/>Instantaneous Sub-200ms Transitions]
     end
 ```
 
@@ -550,7 +550,7 @@ $^{***}\ p < 0.0001$. All bootstrap confidence intervals strictly exclude zero.
 - **Scientific Goal:** Deliver an intuitive, reactive, and publication-grade user interface where researchers and students can explore the models in real time.
 
 ```
-STREAMLIT 11-PAGE MODULAR ARCHITECTURE:
+STREAMLIT 12-PAGE MODULAR ARCHITECTURE:
 ├── Page 1: Overview & Theoretical Hypotheses (H1-H6)
 ├── Page 2: Ground-Truth Dataset Audits & Semantic Taxonomies
 ├── Page 3: Latent DLL Factor Loadings & Resampling Stability
@@ -561,7 +561,8 @@ STREAMLIT 11-PAGE MODULAR ARCHITECTURE:
 ├── Page 8: Scientific Threat Model & Translation Recommendations
 ├── Page 9: Real-Time Biophysical & Behavioral Policy Simulator
 ├── Page 10: 16-Week Longitudinal Semester Simulation & Debt Compounding
-└── Page 11: Optuna Hyperparameter Sensitivity & Pareto Frontier Explorer
+├── Page 11: Optuna Hyperparameter Sensitivity & Pareto Frontier Explorer
+└── Page 12: Phase 39 Ablation Validation, SHAP Radar Charts & Cross-Cohort Analogy
 ```
 
 > **Decoupled Architecture:** The dashboard does not fit models or run cross-validation on the fly. It reads precomputed, verified metrics and serialized models from `artifacts/` using Streamlit's `@st.cache_data`. Page transitions occur in **under 200 milliseconds**.
@@ -690,7 +691,7 @@ dlsm/
 │   └── pipeline_orchestrator.py # Master end-to-end execution script
 │
 ├── app/                         # Frontend interactive presentation layer
-│   └── dashboard.py             # 11-module Streamlit Research Portal
+│   └── dashboard.py             # 12-module Streamlit Research Portal
 │
 ├── notebooks/                   # Reproducible, self-contained Jupyter notebooks
 │   ├── 01_audit_a.ipynb         # Exploratory data analysis of Bedtime Phone Telemetry
@@ -839,7 +840,7 @@ The full-featured DLSM interactive portal is deployed and running live on **Stre
 
 🔗 **[https://dlsm-research.streamlit.app](https://dlsm-research.streamlit.app/)**
 
-- **Zero Installation:** Instant in-browser exploration of all 11 analytical modules, interactive Plotly projections, and what-if policy intervention sliders.
+- **Zero Installation:** Instant in-browser exploration of all 12 analytical modules, interactive Plotly projections, and what-if policy intervention sliders.
 - **Fast Cold-Start Architecture:** Optimized runtime footprint (~8.2-second cold build) by segregating heavy compilation dependencies (`shap`, `optuna`, `bandit`) into `requirements-dev.txt`, providing pure wheel installations in `requirements.txt`, and configuring Debian runtime packages via `packages.txt`.
 - **Responsive Telemetry:** Pre-computed analytical artifacts in `artifacts/metrics/` and `artifacts/models/` cached via `@st.cache_data` for instantaneous (<200 ms) page switches.
 

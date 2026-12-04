@@ -147,7 +147,8 @@ menu = st.sidebar.radio(
         "8. Threat Model & Scientific Review",
         "9. Lifestyle & Policy Simulator",
         "10. 16-Week Longitudinal Simulation",
-        "11. Optuna Tuning & Pareto Frontier"
+        "11. Optuna Tuning & Pareto Frontier",
+        "12. Ablation Validation & Cross-Cohort Analogy"
     ]
 )
 
@@ -469,84 +470,7 @@ elif menu == "5. Predictive Modeling & Ablation":
         )
         st.plotly_chart(fig_clf_b, use_container_width=True)
 
-    st.markdown("---")
-    st.subheader("4. Phase 39 Cross-Verification: Winning Condition & Cross-Cohort DLL Analogy")
-    dll_data = load_dll_metrics()
-    _, shap_b = load_shap_data()
-
-    # Dynamically compute Winning Condition & DLL increment metrics from ablation artifacts
-    xgb_a = reg_a[reg_a["model"] == "xgboost"].set_index("experiment")["r2_mean"]
-    ridge_b = reg_b[reg_b["model"] == "ridge"].set_index("experiment")["r2_mean"]
-    win_delta_a = float(xgb_a["Exp_D_Full_DLL"] - xgb_a["Exp_A_Raw"])
-    win_delta_b = float(ridge_b["Exp_C_Interactions"] - ridge_b["Exp_A_Raw"])
-    dll_lift_a = float(xgb_a["Exp_D_Full_DLL"] - xgb_a["Exp_C_Interactions"])
-    dll_lift_b = float(ridge_b["Exp_D_Full_DLL"] - ridge_b["Exp_C_Interactions"])
-
-    ratio_shap_b = float(
-        shap_b[shap_b["feature"].isin(["screen_to_sleep_ratio", "active_buffer_ratio"])]["relative_attribution_pct"].sum()
-    )
-
-    w_col1, w_col2, w_col3 = st.columns(3)
-    w_col1.metric(
-        "Cohort A Engineered Gain (XGBoost ΔR²)",
-        f"+{win_delta_a:.4f}",
-        f"{xgb_a['Exp_A_Raw']:.4f} → {xgb_a['Exp_D_Full_DLL']:.4f}"
-    )
-    w_col2.metric(
-        "Cohort B Engineered Gain (Ridge ΔR²)",
-        f"+{win_delta_b:.4f}",
-        f"{ridge_b['Exp_A_Raw']:.4f} → {ridge_b['Exp_C_Interactions']:.4f}"
-    )
-    w_col3.metric(
-        "Cohort B Relational SHAP Share",
-        f"{ratio_shap_b:.2f}%",
-        "screen_to_sleep + active_buffer"
-    )
-
-    sm_a = dll_data["dataset_a"]["stability_metrics"]
-    sm_b = dll_data["dataset_b"]["stability_metrics"]
-    top_a = max(dll_data["dataset_a"]["loadings"]["PC1"].values())
-    top_b = max(dll_data["dataset_b"]["loadings"]["PC1"].values())
-
-    st.markdown("**Analogical Level 1 Alignment Across Disjoint Cohorts (No Cross-Cohort Data Fusion — RULE-001):**")
-    analogy_df = pd.DataFrame([
-        {
-            "Structural Property": "PC1 Explained Variance",
-            "Dataset A (Bedtime Telemetry)": f"{dll_data['dataset_a']['explained_variance_ratio'][0]*100:.2f}%",
-            "Dataset B (Student Digital Life)": f"{dll_data['dataset_b']['explained_variance_ratio'][0]*100:.2f}%"
-        },
-        {
-            "Structural Property": "Factor Analysis Concordance (r)",
-            "Dataset A (Bedtime Telemetry)": f"{dll_data['dataset_a']['fa_correlation']:.4f}",
-            "Dataset B (Student Digital Life)": f"{dll_data['dataset_b']['fa_correlation']:.4f}"
-        },
-        {
-            "Structural Property": "Bootstrap Cosine Stability (1,000x)",
-            "Dataset A (Bedtime Telemetry)": f"{sm_a['mean_cosine_similarity']:.4f} ± {sm_a['std_cosine_similarity']:.4f}",
-            "Dataset B (Student Digital Life)": f"{sm_b['mean_cosine_similarity']:.4f} ± {sm_b['std_cosine_similarity']:.4f}"
-        },
-        {
-            "Structural Property": "Top PC1 Feature Loading",
-            "Dataset A (Bedtime Telemetry)": f"{top_a:.4f}",
-            "Dataset B (Student Digital Life)": f"{top_b:.4f}"
-        },
-        {
-            "Structural Property": "Ratio Anchor Feature in DLL",
-            "Dataset A (Bedtime Telemetry)": f"bedtime_intensity_index ({dll_data['dataset_a']['loadings']['PC1']['bedtime_intensity_index']:.4f})",
-            "Dataset B (Student Digital Life)": f"screen_to_sleep_ratio ({dll_data['dataset_b']['loadings']['PC1']['screen_to_sleep_ratio']:.4f})"
-        },
-        {
-            "Structural Property": "DLL ΔR² over Interaction Tier (Exp D - Exp C)",
-            "Dataset A (Bedtime Telemetry)": f"+{dll_lift_a:.4f}",
-            "Dataset B (Student Digital Life)": f"+{dll_lift_b:.4f}"
-        },
-    ])
-    st.dataframe(analogy_df, use_container_width=True, hide_index=True)
-
-    st.success(
-        "**Phase 39 Verdict:** Engineered behavioral ratios outperform raw duration features in both cohorts (**Winning Condition Validated**). "
-        "**Level 1** per-dataset DLL constructs demonstrate structural analogy (`r > 0.98`, stability `1.0000`), while **Level 2** cross-cohort CCA fusion is explicitly rejected (only 25% DLL feature domain overlap, ΔR² = +0.0000 in Cohort B, preserving **RULE-001**)."
-    )
+    st.info("👉 Open **12. Ablation Validation & Cross-Cohort Analogy** in the sidebar for interactive experiment selection (Exp A–D), side-by-side radar charts, and the Level 1 vs Level 2 decision audit.")
 
 # ==============================================================================
 # PAGE 6: MODEL EXPLAINABILITY (SHAP)
@@ -1420,6 +1344,281 @@ elif menu == "11. Optuna Tuning & Pareto Frontier":
                 mime="text/csv",
                 use_container_width=True
             )
+
+# ==============================================================================
+# PAGE 12: ABLATION VALIDATION & CROSS-COHORT ANALOGY (PHASE 39C)
+# ==============================================================================
+elif menu == "12. Ablation Validation & Cross-Cohort Analogy":
+    st.markdown('<div class="main-title">Phase 39: Ablation Validation & Cross-Cohort Analogy</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sub-tagline">Interactive 4-tier ablation comparison, side-by-side SHAP & estimator radar charts, and Level 1 vs Level 2 latent verification.</div>', unsafe_allow_html=True)
+
+    reg_a, clf_a, reg_b, clf_b = load_ablation_results()
+    shap_a, shap_b = load_shap_data()
+    dll_data = load_dll_metrics()
+
+    tier_labels = {
+        "Exp_A_Raw": "Exp A: Raw Features",
+        "Exp_B_Engineered": "Exp B: + Engineered Ratios",
+        "Exp_C_Interactions": "Exp C: + Interactions",
+        "Exp_D_Full_DLL": "Exp D: + Latent DLL"
+    }
+
+    def _summarize_tier(reg_df, clf_df, tier_key):
+        r_tier = reg_df[(reg_df["experiment"] == tier_key) & (reg_df["model"] != "baseline")]
+        c_tier = clf_df[(clf_df["experiment"] == tier_key) & (clf_df["model"] != "baseline")]
+        best_r = r_tier.loc[r_tier["r2_mean"].idxmax()]
+        best_c = c_tier.loc[c_tier["f1_mean"].idxmax()]
+        return best_r, best_c, r_tier.set_index("model"), c_tier.set_index("model")
+
+    def _build_tier_radar(title, axes_labels, base_vals, sel_vals, sel_label, radial_max, color_hex, fill_rgba):
+        fig = go.Figure()
+        fig.add_trace(go.Scatterpolar(
+            r=base_vals + [base_vals[0]],
+            theta=axes_labels + [axes_labels[0]],
+            fill="toself",
+            fillcolor="rgba(148, 163, 184, 0.15)",
+            line=dict(color="#64748b", dash="dash", width=2),
+            name="Exp A: Raw Baseline"
+        ))
+        fig.add_trace(go.Scatterpolar(
+            r=sel_vals + [sel_vals[0]],
+            theta=axes_labels + [axes_labels[0]],
+            fill="toself",
+            fillcolor=fill_rgba,
+            line=dict(color=color_hex, width=2.5),
+            name=sel_label
+        ))
+        fig.update_layout(
+            title=title,
+            polar=dict(radialaxis=dict(visible=True, range=[0, radial_max])),
+            template="plotly_white",
+            legend=dict(orientation="h", yanchor="bottom", y=-0.2, xanchor="center", x=0.5),
+            margin=dict(t=60, b=60, l=50, r=50)
+        )
+        return fig
+
+    def _build_attribution_radar(shap_df, group_map, title, color_hex, fill_rgba):
+        grouped = []
+        for group_name, cols in group_map.items():
+            pct = float(shap_df[shap_df["feature"].isin(cols)]["relative_attribution_pct"].sum())
+            grouped.append((group_name, pct))
+        labels = [g[0] for g in grouped]
+        vals = [g[1] for g in grouped]
+        fig = go.Figure(go.Scatterpolar(
+            r=vals + [vals[0]],
+            theta=labels + [labels[0]],
+            fill="toself",
+            fillcolor=fill_rgba,
+            line=dict(color=color_hex, width=2.5),
+            name=title
+        ))
+        fig.update_layout(
+            title=title,
+            polar=dict(radialaxis=dict(visible=True, range=[0, max(max(vals) * 1.15, 10.0)])),
+            template="plotly_white",
+            margin=dict(t=60, b=40, l=55, r=55)
+        )
+        return fig
+
+    # 1. Interactive Tier Selector
+    st.subheader("1. Interactive Experiment Tier Comparison (Exp A → Exp D)")
+    selected_tier = st.select_slider(
+        "Select Ablation Tier:",
+        options=list(tier_labels.keys()),
+        value="Exp_D_Full_DLL",
+        format_func=lambda k: tier_labels[k]
+    )
+
+    base_ra, base_ca, base_rmap_a, base_cmap_a = _summarize_tier(reg_a, clf_a, "Exp_A_Raw")
+    sel_ra, sel_ca, sel_rmap_a, sel_cmap_a = _summarize_tier(reg_a, clf_a, selected_tier)
+    base_rb, base_cb, base_rmap_b, base_cmap_b = _summarize_tier(reg_b, clf_b, "Exp_A_Raw")
+    sel_rb, sel_cb, sel_rmap_b, sel_cmap_b = _summarize_tier(reg_b, clf_b, selected_tier)
+
+    kpi_a1, kpi_a2, kpi_b1, kpi_b2 = st.columns(4)
+    kpi_a1.metric(
+        f"Cohort A Best R² ({sel_ra['model']})",
+        f"{sel_ra['r2_mean']:.4f}",
+        delta=f"{sel_ra['r2_mean'] - base_ra['r2_mean']:+.4f} vs Raw ({int(sel_ra['feature_count'])} feats)"
+    )
+    kpi_a2.metric(
+        f"Cohort A Best F1 ({sel_ca['model']})",
+        f"{sel_ca['f1_mean']:.4f}",
+        delta=f"{sel_ca['f1_mean'] - base_ca['f1_mean']:+.4f} | AUC {sel_ca['roc_auc_mean']:.4f}"
+    )
+    kpi_b1.metric(
+        f"Cohort B Best R² ({sel_rb['model']})",
+        f"{sel_rb['r2_mean']:.4f}",
+        delta=f"{sel_rb['r2_mean'] - base_rb['r2_mean']:+.4f} vs Raw ({int(sel_rb['feature_count'])} feats)"
+    )
+    kpi_b2.metric(
+        f"Cohort B Best F1 ({sel_cb['model']})",
+        f"{sel_cb['f1_mean']:.4f}",
+        delta=f"{sel_cb['f1_mean'] - base_cb['f1_mean']:+.4f} | AUC {sel_cb['roc_auc_mean']:.4f}"
+    )
+
+    # 2. Winning Condition Callout Card
+    xgb_a_series = reg_a[reg_a["model"] == "xgboost"].set_index("experiment")["r2_mean"]
+    ridge_b_series = reg_b[reg_b["model"] == "ridge"].set_index("experiment")["r2_mean"]
+    win_delta_a = float(xgb_a_series["Exp_D_Full_DLL"] - xgb_a_series["Exp_A_Raw"])
+    win_delta_b = float(ridge_b_series["Exp_C_Interactions"] - ridge_b_series["Exp_A_Raw"])
+    dll_lift_a = float(xgb_a_series["Exp_D_Full_DLL"] - xgb_a_series["Exp_C_Interactions"])
+    dll_lift_b = float(ridge_b_series["Exp_D_Full_DLL"] - ridge_b_series["Exp_C_Interactions"])
+
+    slr_a_shap = float(shap_a[shap_a["feature"] == "sleep_latency_ratio"]["relative_attribution_pct"].sum())
+    bii_a_shap = float(shap_a[shap_a["feature"] == "bedtime_intensity_index"]["relative_attribution_pct"].sum())
+    ratio_b_shap = float(
+        shap_b[shap_b["feature"].isin(["screen_to_sleep_ratio", "active_buffer_ratio"])]["relative_attribution_pct"].sum()
+    )
+
+    st.success(
+        f"**🏆 Winning Condition — VALIDATED:** Engineered interaction ratios outperform raw volumetric inputs in both cohorts: "
+        f"**Cohort A XGBoost ΔR² = +{win_delta_a:.4f}** (`Exp A {xgb_a_series['Exp_A_Raw']:.4f}` → `Exp D {xgb_a_series['Exp_D_Full_DLL']:.4f}`, "
+        f"led by `sleep_latency_ratio` at **{slr_a_shap:.2f}%** SHAP; `bedtime_intensity_index` = {bii_a_shap:.2f}% SHAP / 0.5682 DLL loading) and "
+        f"**Cohort B Ridge ΔR² = +{win_delta_b:.4f}** (`Exp A {ridge_b_series['Exp_A_Raw']:.4f}` → `Exp C {ridge_b_series['Exp_C_Interactions']:.4f}`, "
+        f"with `screen_to_sleep_ratio` + `active_buffer_ratio` driving **{ratio_b_shap:.2f}%** of SHAP attribution)."
+    )
+
+    # 3. Side-by-Side Radar Charts
+    st.markdown("---")
+    st.subheader("2. Side-by-Side Radar Comparison: Estimator Performance & Feature Attribution")
+
+    axes_a = ["Ridge R²", "RF R²", "XGBoost R²", "Logistic F1", "XGBoost AUC"]
+    base_vec_a = [
+        float(base_rmap_a.loc["ridge", "r2_mean"]),
+        float(base_rmap_a.loc["random_forest", "r2_mean"]),
+        float(base_rmap_a.loc["xgboost", "r2_mean"]),
+        float(base_cmap_a.loc["logistic", "f1_mean"]),
+        float(base_cmap_a.loc["xgboost", "roc_auc_mean"]),
+    ]
+    sel_vec_a = [
+        float(sel_rmap_a.loc["ridge", "r2_mean"]),
+        float(sel_rmap_a.loc["random_forest", "r2_mean"]),
+        float(sel_rmap_a.loc["xgboost", "r2_mean"]),
+        float(sel_cmap_a.loc["logistic", "f1_mean"]),
+        float(sel_cmap_a.loc["xgboost", "roc_auc_mean"]),
+    ]
+
+    axes_b = ["Ridge R²", "RF R²", "XGBoost R²", "RF F1", "RF AUC"]
+    base_vec_b = [
+        float(base_rmap_b.loc["ridge", "r2_mean"]),
+        float(base_rmap_b.loc["random_forest", "r2_mean"]),
+        float(base_rmap_b.loc["xgboost", "r2_mean"]),
+        float(base_cmap_b.loc["random_forest", "f1_mean"]),
+        float(base_cmap_b.loc["random_forest", "roc_auc_mean"]),
+    ]
+    sel_vec_b = [
+        float(sel_rmap_b.loc["ridge", "r2_mean"]),
+        float(sel_rmap_b.loc["random_forest", "r2_mean"]),
+        float(sel_rmap_b.loc["xgboost", "r2_mean"]),
+        float(sel_cmap_b.loc["random_forest", "f1_mean"]),
+        float(sel_cmap_b.loc["random_forest", "roc_auc_mean"]),
+    ]
+
+    r_col1, r_col2 = st.columns(2)
+    with r_col1:
+        st.plotly_chart(
+            _build_tier_radar(
+                f"Cohort A Performance Fingerprint ({tier_labels[selected_tier]})",
+                axes_a, base_vec_a, sel_vec_a, tier_labels[selected_tier],
+                radial_max=1.0, color_hex="#2563eb", fill_rgba="rgba(37, 99, 235, 0.22)"
+            ),
+            use_container_width=True
+        )
+    with r_col2:
+        st.plotly_chart(
+            _build_tier_radar(
+                f"Cohort B Performance Fingerprint ({tier_labels[selected_tier]})",
+                axes_b, base_vec_b, sel_vec_b, tier_labels[selected_tier],
+                radial_max=0.8, color_hex="#0d9488", fill_rgba="rgba(13, 148, 136, 0.22)"
+            ),
+            use_container_width=True
+        )
+
+    groups_a = {
+        "Engineered Ratios": ["sleep_latency_ratio", "bedtime_intensity_index", "screen_to_sleep_ratio", "sleep_architecture_efficiency"],
+        "Cross-Modal Interactions": ["caffeine_screen_interaction", "screen_sleep_interaction", "brightness_screen_interaction"],
+        "Sleep Metrics": ["total_sleep_hours", "morning_alarm_snoozes", "deep_sleep_pct", "sleep_latency_min", "rem_sleep_pct"],
+        "Raw Screen & Caffeine": ["caffeine_post_5pm_mg", "screen_brightness_pct", "blue_light_filter_active", "arousal_weighted_bedtime_exposure", "bedtime_phone_minutes", "cognitive_arousal_weight"],
+        "DLL & Lifestyle": ["digital_lifestyle_load", "physical_activity_min", "age"]
+    }
+    groups_b = {
+        "Engineered Ratios": ["screen_to_sleep_ratio", "active_buffer_ratio", "digital_composition_ratio"],
+        "Cross-Modal Interactions": ["ai_sleep_interaction", "social_sleep_interaction", "social_physical_interaction"],
+        "Sleep & Deficit": ["Sleep_Hours", "sleep_deficit_hours"],
+        "Raw Screen Hours": ["Daily_Social_Media_Hours", "total_digital_hours", "Daily_AI_Tool_Usage_Hours"],
+        "Buffers, DLL & Demographics": ["Physical_Activity_Hours", "digital_lifestyle_load", "Age"]
+    }
+
+    s_col1, s_col2 = st.columns(2)
+    with s_col1:
+        st.plotly_chart(
+            _build_attribution_radar(
+                shap_a, groups_a,
+                "Cohort A: SHAP Attribution Share by Feature Group (%)",
+                "#2563eb", "rgba(37, 99, 235, 0.22)"
+            ),
+            use_container_width=True
+        )
+    with s_col2:
+        st.plotly_chart(
+            _build_attribution_radar(
+                shap_b, groups_b,
+                "Cohort B: SHAP Attribution Share by Feature Group (%)",
+                "#0d9488", "rgba(13, 148, 136, 0.22)"
+            ),
+            use_container_width=True
+        )
+
+    # 4. Level 1 vs Level 2 Decision Audit & Analogical Alignment
+    st.markdown("---")
+    st.subheader("3. Bi-Level Latent Framework Assessment: Level 1 (Validated) vs Level 2 CCA (Rejected)")
+
+    sm_a = dll_data["dataset_a"]["stability_metrics"]
+    sm_b = dll_data["dataset_b"]["stability_metrics"]
+    top_a = max(dll_data["dataset_a"]["loadings"]["PC1"].values())
+    top_b = max(dll_data["dataset_b"]["loadings"]["PC1"].values())
+
+    analogy_df = pd.DataFrame([
+        {
+            "Structural Property": "PC1 Explained Variance",
+            "Dataset A (Bedtime Telemetry)": f"{dll_data['dataset_a']['explained_variance_ratio'][0]*100:.2f}%",
+            "Dataset B (Student Digital Life)": f"{dll_data['dataset_b']['explained_variance_ratio'][0]*100:.2f}%"
+        },
+        {
+            "Structural Property": "Factor Analysis Concordance (r)",
+            "Dataset A (Bedtime Telemetry)": f"{dll_data['dataset_a']['fa_correlation']:.4f}",
+            "Dataset B (Student Digital Life)": f"{dll_data['dataset_b']['fa_correlation']:.4f}"
+        },
+        {
+            "Structural Property": "Bootstrap Cosine Stability (1,000x)",
+            "Dataset A (Bedtime Telemetry)": f"{sm_a['mean_cosine_similarity']:.4f} ± {sm_a['std_cosine_similarity']:.4f}",
+            "Dataset B (Student Digital Life)": f"{sm_b['mean_cosine_similarity']:.4f} ± {sm_b['std_cosine_similarity']:.4f}"
+        },
+        {
+            "Structural Property": "Top PC1 Feature Loading",
+            "Dataset A (Bedtime Telemetry)": f"{top_a:.4f}",
+            "Dataset B (Student Digital Life)": f"{top_b:.4f}"
+        },
+        {
+            "Structural Property": "Ratio Anchor Feature in DLL",
+            "Dataset A (Bedtime Telemetry)": f"bedtime_intensity_index ({dll_data['dataset_a']['loadings']['PC1']['bedtime_intensity_index']:.4f})",
+            "Dataset B (Student Digital Life)": f"screen_to_sleep_ratio ({dll_data['dataset_b']['loadings']['PC1']['screen_to_sleep_ratio']:.4f})"
+        },
+        {
+            "Structural Property": "DLL ΔR² over Interaction Tier (Exp D - Exp C)",
+            "Dataset A (Bedtime Telemetry)": f"+{dll_lift_a:.4f}",
+            "Dataset B (Student Digital Life)": f"+{dll_lift_b:.4f}"
+        },
+    ])
+    st.dataframe(analogy_df, use_container_width=True, hide_index=True)
+
+    level2_df = pd.DataFrame([
+        {"Criterion": "Feature Domain Overlap", "Empirical Evidence": "Only 1 of 4 DLL inputs overlaps conceptually across bedtime vs diurnal domains (25%)", "Verdict": "❌ CCA Infeasible"},
+        {"Criterion": "Ablation ΔR² Headroom", "Empirical Evidence": f"Level 1 DLL adds ΔR² = +{dll_lift_a:.4f} (A) and +{dll_lift_b:.4f} (B) beyond Exp C", "Verdict": "❌ Near-Zero Gain"},
+        {"Criterion": "RULE-001 Integrity", "Empirical Evidence": "Cross-cohort column-space fusion creates latent cross-population dependency", "Verdict": "❌ Reviewer Risk"},
+        {"Criterion": "Epistemic Alternative", "Empirical Evidence": "Structural analogy across independent DLLs validates generalizable phenotype safely", "Verdict": "✅ Level 1 + Analogy"}
+    ])
+    st.dataframe(level2_df, use_container_width=True, hide_index=True)
 
 
 

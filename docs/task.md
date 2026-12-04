@@ -216,4 +216,5 @@
 - [x] **TASK-39.4:** Cross-verified Level 1 (per-dataset DLL) = **IMPLEMENTED & JUSTIFIED** (cosine stability = 1.0000 in both cohorts, FA concordance > 0.98 in both, ratio features dominate both DLLs).
 - [x] **TASK-39.5:** Determined Level 2 (cross-dataset CCA) = **NOT RECOMMENDED** — feature domain overlap only 25%, ΔR² from DLL addition = 0.0000 in Dataset B, RULE-001 spirit violation risk, scope-negative cost-benefit.
 - [x] **TASK-39.6:** Confirmed "Winning Condition" = **VALIDATED** — engineered DLSM ratios outperform raw hourly data; `screen_to_sleep_ratio` + `active_buffer_ratio` account for 56.47% of SHAP attribution in Cohort B.
+- [x] **TASK-39.7:** Implemented Phase 39C Page 12 (`12. Ablation Validation & Cross-Cohort Analogy`) in [`app/dashboard.py`](../app/dashboard.py) featuring interactive Exp A–D tier selector, side-by-side Plotly radar charts, Winning Condition callout card, and Level 1 vs Level 2 decision audit.
 
