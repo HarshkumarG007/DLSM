@@ -12,7 +12,7 @@ import pandas as pd
 
 from dlsm.features.engineer import DatasetAFeatureEngineer, DatasetBFeatureEngineer
 from dlsm.simulation.longitudinal import LongitudinalPanelSimulator
-from dlsm.utils.helpers import load_pickle, setup_logger
+from dlsm.utils.helpers import load_pickle, load_xgboost_json, setup_logger
 
 logger = setup_logger("dlsm.cli")
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -73,7 +73,7 @@ def score_cohort_a(input_path: Path, output_path: Path):
     df_full = dll.transform(df_eng)
     
     prep = _load_or_fit_prep_a(fe, dll)
-    model = load_pickle(MODELS_DIR / "xgb_fatigue_model_dataset_a.pkl")
+    model = load_xgboost_json(MODELS_DIR / "xgb_fatigue_model_dataset_a.json")
     
     X_mat = prep.transform(df_full)
     df["predicted_fatigue_score"] = model.predict(X_mat).round(2)
@@ -103,7 +103,7 @@ def score_cohort_b(input_path: Path, output_path: Path):
     df_full = dll.transform(df_eng)
     
     prep = _load_or_fit_prep_b(fe, dll)
-    model = load_pickle(MODELS_DIR / "xgb_mental_health_model_dataset_b.pkl")
+    model = load_xgboost_json(MODELS_DIR / "xgb_mental_health_model_dataset_b.json")
     
     X_mat = prep.transform(df_full)
     df["predicted_mental_health_score"] = model.predict(X_mat).round(2)

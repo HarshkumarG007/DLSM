@@ -228,6 +228,7 @@ def run_dlsm_pipeline():
     xgb_a = get_regression_model("xgboost", random_state=42)
     xgb_a.fit(X_a_mat, y_a)
     save_pickle(xgb_a, "artifacts/models/xgb_fatigue_model_dataset_a.pkl")
+    xgb_a.save_model("artifacts/models/xgb_fatigue_model_dataset_a.json")
     save_pickle(prep_a, "artifacts/models/preprocessor_dataset_a.pkl")
     
     # Extract feature names after one-hot encoding
@@ -247,6 +248,7 @@ def run_dlsm_pipeline():
     xgb_b = get_regression_model("xgboost", random_state=42)
     xgb_b.fit(X_b_mat, y_b)
     save_pickle(xgb_b, "artifacts/models/xgb_mental_health_model_dataset_b.pkl")
+    xgb_b.save_model("artifacts/models/xgb_mental_health_model_dataset_b.json")
     save_pickle(prep_b, "artifacts/models/preprocessor_dataset_b.pkl")
     
     encoded_cat_names_b = list(prep_b.named_transformers_["cat"].get_feature_names_out(cat_cols_final_b)) if "cat" in prep_b.named_transformers_ else []

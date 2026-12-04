@@ -1,10 +1,11 @@
+import hashlib
 import json
 import logging
 import os
 import random
 import sys
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 import joblib
 import numpy as np
 
@@ -47,20 +48,32 @@ def save_pickle(obj: Any, filepath: str | Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(obj, path)
 
-def load_pickle(filepath: str | Path, verify_checksum: bool = True) -> Any:
+def verify_artifact_checksum(filepath: str | Path) -> Path:
+    """Verify SHA-256 digest of a serialized model artifact against sibling checksums.json."""
     path = Path(filepath)
-    if verify_checksum:
-        checksums_file = path.parent / "checksums.json"
-        if checksums_file.exists():
-            import hashlib
-            with open(checksums_file, "r", encoding="utf-8") as f:
-                checksums = json.load(f)
-            expected = checksums.get(path.name)
-            if expected:
-                actual = hashlib.sha256(path.read_bytes()).hexdigest()
-                if actual != expected:
-                    raise ValueError(
-                        f"Security Alert: Checksum mismatch for {path.name} (possible model tampering). "
-                        f"Expected {expected}, got {actual}"
-                    )
+    checksums_file = path.parent / "checksums.json"
+    if checksums_file.exists():
+        with open(checksums_file, "r", encoding="utf-8") as f:
+            checksums = json.load(f)
+        expected = checksums.get(path.name)
+        if expected:
+            actual = hashlib.sha256(path.read_bytes()).hexdigest()
+            if actual != expected:
+                raise ValueError(
+                    f"Security Alert: Checksum mismatch for {path.name} (possible model tampering). "
+                    f"Expected {expected}, got {actual}"
+                )
+    return path
+
+def load_pickle(filepath: str | Path, verify_checksum: bool = True) -> Any:
+    path = verify_artifact_checksum(filepath) if verify_checksum else Path(filepath)
     return joblib.load(path)
+
+def load_xgboost_json(filepath: str | Path, verify_checksum: bool = True) -> Any:
+    """Load an XGBoost regressor from native JSON format after SHA-256 checksum verification."""
+    import xgboost as xgb
+
+    path = verify_artifact_checksum(filepath) if verify_checksum else Path(filepath)
+    model = xgb.XGBRegressor()
+    model.load_model(str(path))
+    return model

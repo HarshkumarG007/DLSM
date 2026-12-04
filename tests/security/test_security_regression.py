@@ -170,16 +170,32 @@ class TestSecurityRegression:
             assert pkl.name in recorded, f"{pkl.name} must be cataloged in checksums.json"
             assert checksums[pkl.name] == recorded[pkl.name], f"Checksum mismatch for {pkl.name}"
 
-        # Verify load_pickle actively prevents deserialization of tampered artifacts
-        from dlsm.utils.helpers import load_pickle
+        # Verify native XGBoost JSON artifacts are also checksummed and load cleanly
+        from dlsm.utils.helpers import load_pickle, load_xgboost_json
+        json_models = list(MODELS_DIR.glob("xgb_*.json"))
+        assert len(json_models) == 2, "Must detect both native JSON XGBoost artifacts"
+        for jm in json_models:
+            assert jm.name in recorded, f"{jm.name} must be cataloged in checksums.json"
+            assert hashlib.sha256(jm.read_bytes()).hexdigest() == recorded[jm.name]
+            loaded_xgb = load_xgboost_json(jm)
+            assert hasattr(loaded_xgb, "predict")
+
+        # Verify load_pickle and load_xgboost_json actively prevent tampered artifacts
         import tempfile
         with tempfile.TemporaryDirectory() as tmpdir:
             tmppath = Path(tmpdir)
             dummy_pkl = tmppath / "model.pkl"
             dummy_pkl.write_bytes(b"tampered content")
-            (tmppath / "checksums.json").write_text(json.dumps({"model.pkl": "0" * 64}))
+            dummy_json = tmppath / "xgb_tampered.json"
+            dummy_json.write_text("{}", encoding="utf-8")
+            (tmppath / "checksums.json").write_text(json.dumps({
+                "model.pkl": "0" * 64,
+                "xgb_tampered.json": "0" * 64
+            }))
             with pytest.raises(ValueError, match="Security Alert: Checksum mismatch"):
                 load_pickle(dummy_pkl)
+            with pytest.raises(ValueError, match="Security Alert: Checksum mismatch"):
+                load_xgboost_json(dummy_json)
 
     def test_sec_07_privacy_identifier_separation(self):
         """

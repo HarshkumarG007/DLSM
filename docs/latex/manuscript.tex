@@ -96,9 +96,17 @@ To avoid arbitrary polynomial expansions, every engineered feature derives from 
 where $\omega_{\text{app}}$ represents cognitive arousal weighting: TikTok/Reels ($1.00$), YouTube ($0.80$), Instagram/Reddit ($0.75$), Streaming ($0.60$), Messaging ($0.50$), Reading ($0.30$).
 
 \section{Empirical Latent Factor Validation}
-Principal Component Analysis (PCA) was fitted on standardized digital indicators. In both cohorts, PC1 satisfied the Kaiser-Guttman criterion ($\lambda > 1.0$), explaining $65.97\%$ of variance in Cohort A ($\lambda = 2.64$) and $71.30\%$ in Cohort B ($\lambda = 2.85$). 
+Principal Component Analysis (PCA) was fitted independently on standardized digital indicators within each cohort. In both populations, PC1 satisfied the Kaiser-Guttman criterion ($\lambda > 1.0$), explaining $65.97\%$ of variance in Cohort A ($\lambda = 2.64$) and $71.30\%$ in Cohort B ($\lambda = 2.85$). 
 Factor Analysis (FA) sensitivity checking yielded concordance of $r = 0.9906$ (Cohort A) and $r = 0.9840$ (Cohort B).
-1,000-resample non-parametric bootstrap validation confirmed near-perfect eigenvector stability: mean cosine similarity $\bar{s} = 1.0000 \pm 0.0001$ with \textbf{zero sign inversions}.
+1,000-resample non-parametric bootstrap validation confirmed near-perfect eigenvector stability: mean cosine similarity $\bar{s} = 1.0000 \pm 0.0001$ (Cohort A) and $\bar{s} = 1.0000 \pm 0.0000$ (Cohort B) with \textbf{zero sign inversions} across all indicators.
+
+\subsection{Cross-Cohort Structural Analogy Without Latent Fusion}
+Rather than applying Canonical Correlation Analysis (CCA) or Procrustes alignment across unlinked cohorts, DLSM evaluates \textit{structural analogy} between independently derived Level~1 DLL constructs:
+\begin{itemize}
+    \item \textbf{Convergent Construct Structure:} Both DLLs compress four positive-loading indicators into a dominant axis ($65.97\%$ vs $71.30\%$ variance; top loadings $0.5804$ and $0.5851$) anchored by an engineered exposure-to-recovery ratio (`bedtime\_intensity\_index` $= 0.5682$ in Cohort A; `screen\_to\_sleep\_ratio` $= 0.5607$ in Cohort B).
+    \item \textbf{Rationale Against Cross-Cohort CCA (Level 2 Fusion):} Direct cross-cohort latent alignment was rejected on empirical grounds: (1) only $25\%$ ($1/4$) of DLL indicators overlap conceptually across bedtime and diurnal domains, (2) adding DLL beyond interaction features (`Exp C`) yields $\Delta R^2 = +0.0001$ (Cohort A) and $0.0000$ (Cohort B), indicating predictive saturation, and (3) cross-population latent projection introduces artificial dependency violating cohort independence.
+\end{itemize}
+This structural analogy provides convergent construct validity for DLL as a domain-generalizable digital behavioral phenotype without cross-cohort data fusion.
 
 \section{Behavioral Phenotype Clustering}
 Multi-metric optimization (Silhouette, Calinski-Harabasz, Davies-Bouldin) mathematically identified optimal $k = 2$ behavioral clusters across both cohorts:
@@ -167,15 +175,12 @@ When evaluated strictly on pre-sleep digital behavior and optical settings:
 \end{itemize}
 
 \section{Model Explainability (SHAP)}
-Using TreeExplainer (\citeauthor{lundberg2017unified}) on holdout validation folds, global attributions revealed:
-In Dataset B, domain-engineered relational features dominated:
+Using TreeExplainer (\citeauthor{lundberg2017unified}) on holdout validation folds, global attributions revealed strong dominance of relational ratios over raw screen durations in both cohorts:
 \begin{itemize}
-    \item `screen\_to\_sleep\_ratio`: \textbf{37.09\%} relative attribution.
-    \item `active\_buffer\_ratio`: \textbf{19.38\%} relative attribution.
-    \item Combined Relational Attributions: \textbf{56.47\%}.
-    \item Raw metrics: `Sleep\_Hours` ($7.70\%$), `Daily\_Social\_Media\_Hours` ($7.61\%$), `Physical\_Activity\_Hours` ($5.59\%$).
+    \item \textbf{Dataset A (Next-Day Fatigue):} `sleep\_latency\_ratio` accounted for \textbf{34.98\%} ($\bar{|\phi|} = 1.041$), followed by `total\_sleep\_hours` ($26.17\%$), `morning\_alarm\_snoozes` ($19.78\%$), `deep\_sleep\_pct` ($4.24\%$), `caffeine\_screen\_interaction` ($3.21\%$), and `bedtime\_intensity\_index` ($2.79\%$).
+    \item \textbf{Dataset B (Mental Health):} `screen\_to\_sleep\_ratio` (\textbf{37.09\%}, $\bar{|\phi|} = 2.469$) and `active\_buffer\_ratio` (\textbf{19.38\%}, $\bar{|\phi|} = 1.290$) combined for \textbf{56.47\%} of total attribution, whereas raw `Sleep\_Hours` ($7.70\%$), `Daily\_Social\_Media\_Hours` ($7.61\%$), and `Physical\_Activity\_Hours` ($5.59\%$) contributed substantially less individually.
 \end{itemize}
-This demonstrates that within this predictive model, relational behavioral balance contains five times more predictive attribution than raw exposure hours.
+This confirms that within both predictive models, relational behavioral ratios carry substantially greater explanatory signal than isolated exposure volume.
 
 \section{Statistical Mediation Pathways}
 Ordinary least squares (OLS) path mediation with 5,000 non-parametric bootstrap resamples (\citeauthor{preacher2008asymptotic}) tested whether sleep acts as a bridge:

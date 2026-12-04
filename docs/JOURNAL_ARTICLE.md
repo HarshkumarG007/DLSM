@@ -133,6 +133,10 @@ In accordance with **RULE-011** and **RULE-012**, PCA was evaluated on standardi
 
 **Conclusion:** The empirical criteria confirm $H_4$. The first principal component represents a mathematically robust, unipolar, and reproducible latent construct of Digital Lifestyle Load in both cohorts.
 
+### 5.2 Cross-Cohort Structural Analogy & Rejection of Latent Data Fusion
+
+Consistent with **RULE-001** (strict cohort segregation), DLSM does not construct a shared cross-cohort Canonical Correlation Analysis (CCA) or Procrustes subspace (evaluated in [`docs/CROSS_DATASET_ANALOGY.md`](CROSS_DATASET_ANALOGY.md) and [`notebooks/09_ablation_validation.ipynb`](../notebooks/09_ablation_validation.ipynb)). Empirically, only $25\%$ ($1/4$) of DLL indicators overlap conceptually across the nocturnal and diurnal cohorts, and appending DLL beyond interaction features (`Exp C`) yields $\Delta R^2 = +0.0001$ (Cohort A) and $0.0000$ (Cohort B). Instead, convergent construct validity is established via **structural analogy**: both independent DLL axes explain $>65\%$ of variance, share near-identical top PC1 loadings ($0.5804$ vs $0.5851$), achieve $r > 0.98$ FA concordance and $1.0000$ bootstrap cosine stability, and are anchored by engineered exposure-to-recovery ratios (`bedtime_intensity_index` $= 0.5682$ in Cohort A; `screen_to_sleep_ratio` $= 0.5607$ in Cohort B).
+
 ---
 
 ## 6. Behavioral Phenotype Discovery

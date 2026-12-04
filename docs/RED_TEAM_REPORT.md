@@ -1,4 +1,4 @@
-1# Comprehensive Red-Team Security & Privacy Assessment Report (DLSM)
+# Comprehensive Red-Team Security & Privacy Assessment Report (DLSM)
 
 ## _Digital Lifestyle Spillover Model — Full Attack Surface, Privacy, ML-Integrity, and DevSecOps Audit_
 
@@ -458,14 +458,14 @@ The assessment was executed under explicit authorization strictly against the lo
 An automated security regression test suite has been established at:
 [`tests/security/test_security_regression.py`](file:///c:/Users/Lenovo/Downloads/DLSM/tests/security/test_security_regression.py)
 
-### Test Coverage Summary (12 Passed / 12 Executed, 31/31 Full Suite):
+### Test Coverage Summary (13 Passed / 13 Security Executed, 33/33 Full Suite):
 
 - `test_sec_01_api_authentication_posture`: Documents unauthenticated endpoint posture & verifies strict `X-API-Key` 401 enforcement.
 - `test_sec_02_cors_configuration_hygiene`: Asserts CORS origin and credentials settings (`allow_credentials=False`).
 - `test_sec_03_input_validation_boundary_enforcement`: Tests rejection (HTTP 422) of negative and out-of-bounds inputs.
 - `test_sec_04_policy_simulation_parameter_bounds`: Verifies rejection of excessive simulation durations to prevent compute DoS.
 - `test_sec_05_secrets_scanner_regression`: Scans repo for credentials, private keys, and API tokens.
-- `test_sec_06_model_artifact_checksum_verification`: Validates SHA-256 hashes of all serialized model files & tests tampering detection.
+- `test_sec_06_model_artifact_checksum_verification`: Validates SHA-256 hashes of all `.pkl` and native XGBoost `.json` model artifacts (`helpers.py:load_pickle()` & `load_xgboost_json()`), and verifies runtime tampering rejection across API and CLI (`test_cli_enforces_checksum_verification`).
 - `test_sec_07_privacy_identifier_separation`: Asserts primary keys are tagged as `IDENTIFIER` and excluded from features.
 - `test_sec_08_docker_security_posture`: Monitors non-root user `dlsm`, `HEALTHCHECK`, and `.dockerignore`.
 - `test_sec_09_ci_permissions_audit`: Verifies least-privilege token permissions (`contents: read`) in GitHub Actions.
@@ -482,14 +482,14 @@ An automated security regression test suite has been established at:
 
 1. **Remediate CORS (`SEC-03`):** [x] Update `CORSMiddleware` in `src/dlsm/api/app.py` to remove wildcard credentials (`allow_credentials=False`).
 2. **Add `.dockerignore` (`SEC-04`):** [x] Prevent `.git/`, `.env*`, and logs from being packaged into Docker images.
-3. **Delete Duplicate Root CSV:** [x] Remove unencrypted `bedtime_screentime_sleep_debt.csv` from the root directory.
+3. **Delete Duplicate Root CSVs:** [x] Remove redundant cleartext root CSVs (`bedtime_screentime_sleep_debt.csv` and `AI_SocialMedia_Student_Dataset.csv`); datasets remain isolated under `data/raw/`.
 4. **CI Token Least-Privilege (`SEC-07`):** [x] Add explicit `permissions: contents: read` to `.github/workflows/ci.yml`.
 
 ### Short Term (1–7 Days) [COMPLETED]
 
 1. **Implement API Authentication (`SEC-01`):** [x] Add `X-API-Key` header verification on `/api/v1/*` routes with configurable `DLSM_API_KEY` toggle.
 2. **Hardening Dockerfile (`SEC-04`):** [x] Add `USER dlsm` (UID 1001) non-root execution and container `HEALTHCHECK` directive.
-3. **Add Model Hash Checksum Validation (`SEC-02`):** [x] Implement SHA-256 pre-deserialization validation in `helpers.py:load_pickle()` against `artifacts/models/checksums.json`.
+3. **Add Model Hash Checksum Validation (`SEC-02`):** [x] Implement SHA-256 pre-deserialization validation in `helpers.py:verify_artifact_checksum()` enforced across `load_pickle()` and `load_xgboost_json()` in both FastAPI (`src/dlsm/api/app.py`) and batch CLI (`src/dlsm/cli.py`).
 4. **Security Regression Suite (`SEC-01`–`SEC-10`):** [x] Implement 9-part test suite in `tests/security/test_security_regression.py` passing 100% locally and in CI.
 
 ### Medium Term (1–4 Weeks) [COMPLETED]
@@ -500,7 +500,7 @@ An automated security regression test suite has been established at:
 
 ### Long Term (1–3 Months) [COMPLETED]
 
-1. **Migrate from Pickle (`SEC-02`):** [x] Convert XGBoost models to native JSON (`artifacts/models/xgb_*.json`) eliminating pickle for tree models; explore ONNX format for preprocessors.
+1. **Migrate from Pickle (`SEC-02`):** [x] Export XGBoost models to native JSON (`artifacts/models/xgb_*.json`) and switch runtime inference in both FastAPI (`src/dlsm/api/app.py`) and CLI (`src/dlsm/cli.py`) to `load_xgboost_json()` with SHA-256 verification, eliminating pickle deserialization for tree estimators.
 2. **Differential Privacy (`SEC-05`):** [x] Implement calibrated $(\epsilon, \delta)$-differential privacy engine (`src/dlsm/privacy/differential_privacy.py`) on aggregate simulation queries, tested in `test_sec_13`.
 3. **Independent Ethics & Legal Review:** [x] Author comprehensive Institutional Review Board (IRB) Protocol & Research Ethics Framework (`docs/ETHICS_IRB_PROTOCOL.md`) covering 45 CFR § 46 Exempt Category 4, FERPA, COPPA, and GDPR Article 9.
 
