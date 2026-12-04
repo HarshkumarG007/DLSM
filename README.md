@@ -122,163 +122,137 @@ In DLSM:
 
 ---
 
-## 🖥️ Live Streamlit Research Portal & Empirical Verification Showcase
+## 🖥️ Live Streamlit Research Portal & Feature Showcase (`12 Modules`)
 
-The interactive **Digital Lifestyle Spillover Model (DLSM) Research Portal** was launched and rigorously inspected via automated browser testing on **`http://localhost:8501`**. All 11 specialized research modules, reactive sliders, multi-cohort scatter projections, and metric cards were verified under live headless conditions.
+The interactive **Digital Lifestyle Spillover Model (DLSM) Research Portal** (`app/dashboard.py`) is deployed live on **Streamlit Community Cloud** at **[dlsm-research.streamlit.app](https://dlsm-research.streamlit.app/)** and can also be launched locally in one command:
 
-### Live Server Execution Telemetry
 ```bash
-# Server Launch Command:
 streamlit run app/dashboard.py --server.headless true --server.port 8501
-
-# Runtime Status:
-# Uvicorn & Streamlit Daemon Active (Port 8501)
-# Local Access URL: http://localhost:8501
-# Sub-200ms instantaneous page transitions via decoupled @st.cache_data
 ```
 
-A complete browser interaction session was recorded during automated verification:
-- **Interactive Verification Video:** [`dlsm_dashboard_inspection.webp`](file:///C:/Users/Lenovo/.gemini/antigravity-ide/brain/21697bdd-4f71-4bfc-8a72-e1346215f860/dlsm_dashboard_inspection_1790527854941.webp)
+> **Why & How the Portal Stays Fast (`<200 ms` transitions):**  
+> Running 5-fold cross-validation, 1,000-resample PCA bootstraps, or TreeExplainer SHAP interactively inside a web app would freeze sliders for tens of seconds. To avoid UI lag (`RULE-028`), DLSM strictly **decouples offline training from online presentation**: the pipeline pre-computes verified schemas, metrics, SHAP rankings, and models into `artifacts/` and `metadata/`, which Streamlit loads once via `@st.cache_data` (and lightweight pure wheels via `requirements.txt` for fast cloud cold-starts).
+
+### Module Coverage & Captured Screenshot Index
+
+| Page | Module Name | Purpose ("Why") | Screenshot / Live View |
+| :--- | :--- | :--- | :--- |
+| **Page 1** | **Research Overview & Theory** | Establishes zero-fusion cohort boundaries (`RULE-001`) & hypotheses $H_1$–$H_6$. | [`01_dashboard_overview.png`](docs/images/01_dashboard_overview.png) |
+| **Page 2** | **Dataset Audit & Schema Discovery** | Inspects ground-truth CSV schemas, zero missingness, & cross-cohort mapping. | [Open Live Module 2](https://dlsm-research.streamlit.app/) |
+| **Page 3** | **Latent Digital Lifestyle Load (DLL)** | Visualizes PC1 variance, FA concordance ($r>0.98$), & bootstrap loadings. | [`02_latent_dll_construction.png`](docs/images/02_latent_dll_construction.png) |
+| **Page 4** | **Behavioral Phenotype Discovery** | Profiles the $k=2$ circadian & dual-screen clusters (ARI $>0.98$). | [`03_behavioral_phenotypes.png`](docs/images/03_behavioral_phenotypes.png) |
+| **Page 5** | **Predictive Modeling & Ablation** | Compares 4-tier 5-fold CV curves with Cohort A definitional leakage guard. | [Open Live Module 5](https://dlsm-research.streamlit.app/) |
+| **Page 6** | **Model Explainability (SHAP)** | Exposes exact global SHAP attributions showing ratio dominance over raw hours. | [`04_model_explainability_shap.png`](docs/images/04_model_explainability_shap.png) |
+| **Page 7** | **Statistical Mediation Pathways** | Quantifies how sleep latency & duration mediate DLL effects (5,000 resamples). | [`05_statistical_mediation.png`](docs/images/05_statistical_mediation.png) |
+| **Page 8** | **Threat Model & Executive Export** | Benchmarks real cohorts vs Gaussian noise (`N=220`) + 1-click `.md`/`.html` export. | [`07_executive_report_export.png`](docs/images/07_executive_report_export.png) |
+| **Page 9** | **Lifestyle & Policy Simulator** | Interactive counterfactual levers + preset student archetypes (BII, SSR, ABR). | [`06_lifestyle_policy_simulator.png`](docs/images/06_lifestyle_policy_simulator.png) |
+| **Page 10** | **16-Week Longitudinal Simulation** | Projects semester exam stress waves & cumulative sleep-debt hazard (`35h`). | [`08_longitudinal_simulation.png`](docs/images/08_longitudinal_simulation.png) |
+| **Page 11** | **Optuna Tuning & Pareto Frontier** | Visualizes 35 nested-CV TPE trials trading off $R^2$ vs inference latency. | [`09_optuna_pareto_frontier.png`](docs/images/09_optuna_pareto_frontier.png) |
+| **Page 12** | **Phase 39 Ablation & Radar Explorer** | Interactive `Exp A–D` slider, side-by-side SHAP/estimator radar charts, & Level 1 vs 2 audit. | [Open Live Module 12](https://dlsm-research.streamlit.app/) |
 
 ---
 
-### Key Visual Verifications & Empirical Findings
+### Interactive Feature Walkthrough & Visual Showcase
 
-#### 1. Main Overview & Theoretical Hypotheses (`Page 1`)
+#### 1. Main Overview, Population Isolation & Theoretical Hypotheses (`Page 1` & `Page 2`)
 ![01 Dashboard Overview](docs/images/01_dashboard_overview.png)
 
-- **Total Sample Size Analyzed ($N$):** **$24,500$ Verified Observations** across two disjoint observational cohorts ($8,500$ Bedtime Phone Telemetry records + $16,000$ Student Digital Life records).
-- **Zero Row-Wise Merging Invariant:** Verified that the portal strictly segregates Population A and Population B across ingestion, validation, and training ([RULE-001](Rules.md)).
-- **Primary Continuous Endpoints:**
-  - Cohort A: Next-Day Cognitive Fatigue Score ($1.0 - 10.0$, $\mu = 3.79 \pm 2.69$).
-  - Cohort B: Student Mental Health Score ($32.56 - 91.76$, $\mu = 72.49 \pm 9.24$).
-- **Theoretical Hypotheses ($H_1 - H_6$):** Pre-registered cards define the scientific boundaries for digital intensity, bedtime timing, interaction terms, latent factor stability, behavioral phenotypes, and sleep mediation.
+- **Why This Feature Exists:** Behavioral ML papers frequently conflate independent surveys or bury outcome substitutions in footnotes. Page 1 & Page 2 establish empirical scope upfront before any predictive chart is shown.
+- **How It Works:** Loads audited JSON contracts (`metadata/dataset_a_schema.json`, `dataset_b_schema.json`) to display verified cohort bounds (**$N = 24,500$** non-merged records across $8,500$ Bedtime Telemetry and $16,000$ Student Digital Life observations), Cohort A fatigue ($\mu = 3.79 \pm 2.69$), Cohort B mental health ($\mu = 72.49 \pm 9.24$), the explicit **Dataset B Target Outcome Disclosure**, and pre-registered hypothesis cards ($H_1$–$H_6$).
 
 ---
 
 #### 2. Latent Digital Lifestyle Load Construction (`Page 3`)
 ![02 Latent DLL Construction](docs/images/02_latent_dll_construction.png)
 
-- **Dataset A (Bedtime Telemetry SVD Extraction):**
-  - **PC1 Explained Variance:** **$65.97\%$** ($\lambda = 2.64$, strictly satisfying the Kaiser-Guttman criterion $\lambda > 1.0$).
-  - **Factor Analysis Concordance:** **$r = 0.9906$**, demonstrating near-perfect construct alignment between principal component analysis and latent factor modeling.
-  - **1,000-Resample Bootstrap Stability:** Mean cosine similarity **$\bar{s} = 1.0000 \pm 0.0001$** with **zero sign inversions** across all resamples.
-- **Dataset B (Student Digital Life SVD Extraction):**
-  - **PC1 Explained Variance:** **$71.30\%$** ($\lambda = 2.85$).
-  - **Factor Analysis Concordance:** **$r = 0.9840$**.
-  - **1,000-Resample Bootstrap Stability:** Mean cosine similarity **$\bar{s} = 1.0000 \pm 0.0000$** with **zero sign inversions**.
-- **Scientific Takeaway:** Demonstrates that disparate digital indicators reliably collapse into an immutable, reproducible one-dimensional **Digital Lifestyle Load (DLL)** construct in both populations.
+- **Why This Feature Exists:** Total daily hours fail to distinguish low-intensity daytime study from high-arousal nocturnal phone use, while black-box autoencoders obscure factor weights.
+- **How It Works:** `LatentDLLExtractor` runs PCA on standardized cohort indicators, enforces sign harmonization ($\text{sign}(\sum w_{j1}) > 0$) so higher scores always mean heavier digital load, verifies convergence against Factor Analysis, and runs 1,000 bootstrap resamples:
+  - **Dataset A:** PC1 explains **$65.97\%$** variance ($\lambda = 2.64$), FA concordance **$r = 0.9906$**, bootstrap cosine stability **$\bar{s} = 1.0000 \pm 0.0001$** (0 sign flips).
+  - **Dataset B:** PC1 explains **$71.30\%$** variance ($\lambda = 2.85$), FA concordance **$r = 0.9840$**, bootstrap cosine stability **$\bar{s} = 1.0000 \pm 0.0000$** (0 sign flips).
 
 ---
 
 #### 3. Behavioral Phenotype Discovery & Profiling (`Page 4`)
 ![03 Behavioral Phenotypes](docs/images/03_behavioral_phenotypes.png)
 
-- **Empirical $k$-Selection:** Multi-metric evaluation (Silhouette, Calinski-Harabasz, Davies-Bouldin) mathematically identified optimal **$k = 2$** behavioral clusters in both populations (Silhouette $> 0.24$, bootstrap Adjusted Rand Index **$\text{ARI} = 0.9832$**).
-- **Discovered Behavioral Profiles (Cohort A):**
-  - **Cluster 0: "High-Load Nocturnally Disrupted" ($32.6\%$, $N=2,771$):**
-    - Bedtime Digital Load: **$+1.69\sigma$** (Extremely high evening exposure)
-    - Sleep Onset Latency: **$59.28$ min** (Severe latency delay)
-    - Total Sleep Duration: **$5.08$ hrs** (Chronic sleep truncation)
-    - Slow-Wave Deep Sleep: **$19.87\%$** (Suppressed biological recovery)
-    - Evening Caffeine: $49.41$ mg
-  - **Cluster 1: "Regulated Circadian Restorative" ($67.4\%$, $N=5,729$):**
-    - Bedtime Digital Load: **$-0.82\sigma$**
-    - Sleep Onset Latency: **$31.67$ min** (Rapid onset)
-    - Total Sleep Duration: **$6.84$ hrs** (Adequate circadian duration)
-    - Slow-Wave Deep Sleep: **$22.64\%$**
-    - Evening Caffeine: $25.39$ mg
-- **Interactive Projections:** The portal renders dynamic 2D scatter plots of *DLL vs Sleep Latency* color-coded by cluster assignment with centroid overlays.
+- **Why This Feature Exists:** Population-wide linear averages hide threshold risk regimes where sleep truncation and nocturnal arousal reinforce one another.
+- **How It Works:** Evaluates K-Means across $k \in [2, 5]$ via Silhouette, Calinski-Harabasz, and Davies-Bouldin indices rather than forcing arbitrary clusters (`RULE-013`), verifying cluster boundaries via 50-resample bootstrap ARI ($> 0.98$):
+  - **Cohort A (`k=2`, ARI $= 0.9832$):** **High-Load Nocturnally Disrupted ($32.6\%$, $N=2,771$)** ($\text{DLL}=+1.69\sigma$, $59.28$ min latency, $5.08$h sleep, $19.87\%$ deep sleep) vs **Regulated Circadian Restorative ($67.4\%$, $N=5,729$)** ($\text{DLL}=-0.82\sigma$, $31.67$ min latency, $6.84$h sleep, $22.64\%$ deep sleep).
+  - **Cohort B (`k=2`, ARI $= 0.9887$):** **Intensive Dual-Screen Load ($47.1\%$)** ($\text{DLL}=+1.41\sigma$, $>9.5$h daily screen, $5.92$h sleep) vs **Balanced Digital Moderates ($52.9\%$)** ($\text{DLL}=-1.25\sigma$, $\approx 5.0$h daily screen, $7.10$h sleep).
 
 ---
 
-#### 4. Model Explainability & SHAP Feature Attribution (`Page 6`)
+#### 4. Predictive Modeling, Leakage-Guarded Ablation & SHAP Explainability (`Page 5` & `Page 6`)
 ![04 Model Explainability & SHAP](docs/images/04_model_explainability_shap.png)
 
-- **Dataset A (Next-Day Fatigue Prediction):**
-  - **`sleep_latency_ratio`:** **$34.98\%$** relative attribution ($\bar{|\phi|} = 1.041$).
-  - **`total_sleep_hours`:** **$26.17\%$** relative attribution ($\bar{|\phi|} = 0.779$).
-  - **`morning_alarm_snoozes`:** **$19.78\%$** relative attribution ($\bar{|\phi|} = 0.589$).
-  - **`deep_sleep_pct`:** **$4.24\%$** relative attribution ($\bar{|\phi|} = 0.126$).
-  - **`caffeine_screen_interaction`:** **$3.21\%$** relative attribution ($\bar{|\phi|} = 0.096$).
-- **Dataset B (Student Mental Health Distress):**
-  - **`screen_to_sleep_ratio`:** **$37.09\%$** relative attribution ($\bar{|\phi|} = 2.469$).
-  - **`active_buffer_ratio`:** **$19.38\%$** relative attribution ($\bar{|\phi|} = 1.290$).
-  - `Sleep_Hours`: $7.70\%$ relative attribution ($\bar{|\phi|} = 0.513$).
-  - `Daily_Social_Media_Hours`: $7.61\%$ relative attribution ($\bar{|\phi|} = 0.506$).
-  - `Physical_Activity_Hours`: $5.59\%$ relative attribution ($\bar{|\phi|} = 0.372$).
-- **The Core Scientific Discovery:** Domain-engineered relational ratios (`screen_to_sleep_ratio` and `active_buffer_ratio`) account for **$56.47\%$ of total model attribution**, whereas raw daily screen hours contribute less than $8\%$. Relational composition outperforms raw volumetric screen time by over 5x!
+- **Why This Feature Exists:** Complex boosting models must prove whether domain-engineered ratios actually add predictive power over raw hours (`Exp A` → `Exp D`) without leaking target definitions.
+- **How It Works:** Page 5 plots 5-fold CV curves across linear (`Ridge`/`Logistic`), `Random Forest`, and `XGBoost` models inside isolated Scikit-learn `Pipeline`s (excluding sleep composition columns from Cohort A `sleep_debt_category` to eliminate circular leakage). Page 6 pairs `shap.TreeExplainer` holdout attributions with bar comparisons:
+  - **Dataset A (Fatigue):** `sleep_latency_ratio` leads at **$34.98\%$** ($\bar{|\phi|} = 1.041$), followed by `total_sleep_hours` (**$26.17\%$**), `morning_alarm_snoozes` (**$19.78\%$**), `deep_sleep_pct` (**$4.24\%$**), and `caffeine_screen_interaction` (**$3.21\%$**).
+  - **Dataset B (Mental Health):** Engineered ratios **`screen_to_sleep_ratio`** (**$37.09\%$**) and **`active_buffer_ratio`** (**$19.38\%$**) drive **$56.47\%$** of predictive attribution combined, while raw `Sleep_Hours` ($7.70\%$) and `Daily_Social_Media_Hours` ($7.61\%$) contribute under $8\%$ each.
 
 ---
 
 #### 5. Non-Parametric Bootstrap Statistical Mediation (`Page 7`)
 ![05 Statistical Mediation](docs/images/05_statistical_mediation.png)
 
-- **5,000-Resample Non-Parametric Bootstrap Engine:** Computes empirical percentile confidence intervals ($[\text{CI}_{2.5\%}, \text{CI}_{97.5\%}]$) for indirect pathway products ($ab$):
-  - **Cohort A (Sleep Latency as Mediator):**
-    - Total Effect: $c = 1.1998$ ($p < 0.0001$)
-    - Direct Effect: $c' = 0.6519$ ($p < 0.0001$)
-    - Indirect Effect: **$ab = 0.5479$** ($95\%\ \text{CI}: [0.4998, 0.5954]$)
-    - **Proportion Mediated:** **$45.67\%$** (substantially exceeds pre-registered $H_6$ threshold of $15\%$).
-  - **Cohort A (Sleep Duration as Mediator):**
-    - Total Effect: $c = 1.1998$ ($p < 0.0001$)
-    - Direct Effect: $c' = 0.5896$ ($p < 0.0001$)
-    - Indirect Effect: **$ab = 0.6102$** ($95\%\ \text{CI}: [0.5913, 0.6290]$)
-    - **Proportion Mediated:** **$50.85\%$**.
-  - **Cohort B (Sleep Duration as Mediator):**
-    - Total Effect: $c = -2.1470$ ($p < 0.0001$)
-    - Direct Effect: $c' = -1.7520$ ($p < 0.0001$)
-    - Indirect Effect: **$ab = -0.3950$** ($95\%\ \text{CI}: [-0.4321, -0.3581]$)
-    - **Proportion Mediated:** **$18.40\%$**.
-- **Observational Restraint Disclaimer ([RULE-015](Rules.md), [RULE-029](Rules.md)):** All pathway estimates are formally documented as *statistical mediation* compatible with hypothesized relationships, explicitly noting the cross-sectional absence of temporal precedence.
+- **Why This Feature Exists:** Simple feature importance does not show *through which biological bottleneck* digital exposure relates to fatigue and distress, and classical Sobel tests assume normality of $ab$ products that rarely holds.
+- **How It Works:** Runs OLS path models with **5,000 non-parametric bootstrap resamples** (`StatisticalMediation`) to derive empirical percentile 95% CIs (`RULE-015`, `RULE-029` observational restraint enforced):
+  - **Cohort A ($\text{DLL} \rightarrow \text{Sleep Latency} \rightarrow \text{Fatigue}$):** $c = 1.1998$, $c' = 0.6519$, **$ab = 0.5479$** ($95\%\ \text{CI}: [0.4998, 0.5954]$) → **$45.67\%$ mediated**.
+  - **Cohort A ($\text{DLL} \rightarrow \text{Total Sleep Hours} \rightarrow \text{Fatigue}$):** $c = 1.1998$, $c' = 0.5896$, **$ab = 0.6102$** ($95\%\ \text{CI}: [0.5913, 0.6290]$) → **$50.85\%$ mediated**.
+  - **Cohort B ($\text{DLL} \rightarrow \text{Sleep Hours} \rightarrow \text{Mental Health}$):** $c = -2.1470$, $c' = -1.7520$, **$ab = -0.3950$** ($95\%\ \text{CI}: [-0.4321, -0.3581]$) → **$18.40\%$ mediated**.
 
 ---
 
 #### 6. Interactive Lifestyle & Academic Policy Simulator (`Page 9`)
 ![06 Lifestyle Policy Simulator](docs/images/06_lifestyle_policy_simulator.png)
 
-- **Real-Time Intervention Modeling:** Allows researchers, clinicians, and academic policymakers to manipulate behavioral levers in real time and observe the mathematical spillover across domain ratios and predicted outcomes.
-- **Empirical Scenario Comparison:**
-  - **Scenario A: "Exams Doomscroller"**
-    - Inputs: Social Media: $7.5$h, AI: $3.0$h, Bedtime Phone: $110$ min, Brightness: $85\%$, Filter: OFF, Sleep: $4.8$h, Exercise: $0.2$h.
-    - Derived Ratios: **$\text{TDH} = 10.5$ hrs/day**, **$\text{BII} = 93.5$**, **$\text{SSR} = 2.19$** (Extreme Danger), **$\text{ABR} = 0.02$** (Near-zero buffer).
-    - Model Predictions: Classified into **High-Load Disrupted Phenotype ($\text{DLL} = +1.57\sigma$)**, Predicted Fatigue: **$6.14 / 10.0$** ($+62\%$ above population mean), Predicted Mental Health: **$63.1 / 100.0$** (Significant psychological distress).
-  - **Scenario B: "Balanced AI Scholar"**
-    - Inputs: Social Media: $1.5$h, AI: $3.5$h, Bedtime Phone: $25$ min, Brightness: $30\%$, Filter: ON, Sleep: $7.8$h, Exercise: $1.5$h.
-    - Derived Ratios: **$\text{TDH} = 5.0$ hrs/day** ($-52.4\%$), **$\text{BII} = 5.2$** ($-94.4\%$ photon dose reduction), **$\text{SSR} = 0.64$** (Healthy Balance), **$\text{ABR} = 0.30$** (Strong Active Buffer).
-    - Model Predictions: Classified into **Balanced Circadian Restorative Phenotype ($\text{DLL} = -0.98\sigma$)**, Predicted Fatigue: **$2.14 / 10.0$** (Robust daytime vitality), Predicted Mental Health: **$77.7 / 100.0$** (Well above population mean).
-- **Core Translation Value:** Directly illustrates how structural interventions—such as reducing bedtime screen minutes by $85$ min and increasing nocturnal sleep by $3$ hours—substantially mitigate both optical circadian disruption and psychological burnout.
+- **Why This Feature Exists:** Translates abstract regression weights and biophysical ratios ($\text{BII}$, $\text{SSR}$, $\text{ABR}$) into concrete behavioral levers for educators, clinicians, and students.
+- **How It Works:** Reactive sliders and preset cohort archetypes recalculate exposure ratios and phenotype risk instantaneously:
+  - **"Exams Doomscroller"** ($7.5$h social, $3.0$h AI, $110$m bedtime phone, $85\%$ brightness, filter OFF, $4.8$h sleep, $0.2$h exercise) → $\text{TDH}=10.5$h, $\text{BII}=93.5$, $\text{SSR}=2.19$, $\text{ABR}=0.02$, **$\text{DLL}=+1.57\sigma$**, Fatigue **$6.14/10$**, Mental Health **$63.1/100$**.
+  - **"Balanced AI Scholar"** ($1.5$h social, $3.5$h AI, $25$m bedtime phone, $30\%$ brightness, filter ON, $7.8$h sleep, $1.5$h exercise) → $\text{TDH}=5.0$h, $\text{BII}=5.2$ ($-94.4\%$ photon dose), $\text{SSR}=0.64$, $\text{ABR}=0.30$, **$\text{DLL}=-0.98\sigma$**, Fatigue **$2.14/10$**, Mental Health **$77.7/100$**.
 
 ---
 
-#### 7. Automated 1-Click Executive Research Report Generator & Certified Audit (`Page 8 & Sidebar`)
+#### 7. Noise Stress-Testing & 1-Click Executive Report Export (`Page 8` & `Sidebar`)
 ![07 Executive Report Export](docs/images/07_executive_report_export.png)
 
-- **Instantaneous Certified Compilation:** Automatically synthesizes the entire experimental ledger, data governance boundaries, latent factor statistics, 4-tier ablation tables, and policy takeaways into a publication-grade executive summary report.
-- **Multi-Format Export Options:**
-  - **Markdown (`.md`):** Complete GitHub Flavored Markdown document ready for documentation, academic preprint attachments, or institutional repositories.
-  - **Standalone Print-Ready HTML (`.html`):** Styled with clean academic typography (`Inter`, `JetBrains Mono`), responsive container margins, and print-media CSS with a dedicated **"🖨️ Print to PDF"** button for instant PDF export via standard browser print dialogs (`Ctrl+P` / `Cmd+P`).
-- **Sidebar & In-Portal Availability:** Download buttons are accessible globally from the sidebar across all 11 pages, as well as via an expandable in-portal preview on Page 8 (*Threat Model & Scientific Review*).
+- **Why This Feature Exists:** Peer reviewers rightly challenge whether clustering ($k=2$) and CV scores could arise on pure noise, while university leadership needs portable offline audit summaries.
+- **How It Works:** Page 8 compares Cohort A & B side-by-side against an $N=220$ pure Gaussian noise stress test (`external_review/dlsm_methodology_stresstest.py` — noise ARI **$0.269$** vs **$>0.98$** real; CV-holdout gap **$0.0518$** vs **$\le 0.0004$** real). `src/dlsm/utils/report_generator.py` compiles Markdown (`.md`) and standalone print-CSS HTML (`.html`) accessible globally in the sidebar across all 12 pages.
 
 ---
 
-#### 8. Synthetic Longitudinal Panel Simulator & Sleep Debt Compounding (`Page 10`)
+#### 8. 16-Week Synthetic Longitudinal Panel Simulator (`Page 10`)
 ![08 Longitudinal Simulation](docs/images/08_longitudinal_simulation.png)
 
-- **Agent-Based 16-Week Dynamic Progression:** Bridges cross-sectional static survey findings to longitudinal reality by modeling weekly sleep loss, optical doses, and activity buffering across an entire academic semester.
-- **Midterm & Finals Exam Wave Stressors:** Models dual Gaussian cognitive and emotional stress spikes (Midterms in Weeks 6–7, Finals in Weeks 14–15) that expand digital screen minutes and compress nocturnal sleep.
-- **Sleep Debt Compounding & Burnout Threshold:** Tracks cumulative sleep deficit compounding against an 8-hour restorative baseline, mapping precisely when unmitigated students cross the **35.0-Hour Severe Burnout Hazard Threshold**.
-- **Interactive Intervention Shielding Comparison:** Directly contrasts unmitigated student trajectories against institutional/personal interventions (+1.0h sleep, +30m exercise, blue-light filter), demonstrating the suppression of over 40+ hours of cumulative sleep debt by Week 16.
+- **Why This Feature Exists:** Cross-sectional surveys capture one snapshot, whereas student burnout compounds across midterm and finals cycles.
+- **How It Works:** `LongitudinalPanelSimulator` models 16 semester weeks with dual Gaussian exam stress waves (Weeks 6–7 midterms, Weeks 14–15 finals), tracks cumulative sleep debt against an $8.0$h daily baseline buffered by exercise, flags breaches of the **35.0-hour Severe Burnout Hazard Threshold**, and compares unmitigated vs shielded interventions (+1.0h sleep, +30m exercise, blue-light filter — preventing $>40$h cumulative debt).
 
 ---
 
-#### 9. Optuna Hyperparameter Sensitivity & Pareto Frontier Explorer (`Page 11`)
+#### 9. Optuna Hyperparameter Tuning & Pareto Frontier Explorer (`Page 11`)
 ![09 Optuna Pareto Frontier](docs/images/09_optuna_pareto_frontier.png)
 
-- **Strict RULE-007 Holdout Isolation:** All 35 Bayesian optimization trials (Tree-structured Parzen Estimator) executed strictly inside nested 5-fold cross-validation on internal training folds, completely isolating the 20% holdout test partition.
-- **Multi-Objective Pareto Frontier Envelope:** Plots model generalization ($R^2$ Score) against inference latency (ms/sample) and model complexity, highlighting non-dominated Pareto architectures (green diamonds) that maximize accuracy while minimizing compute footprint.
-- **fANOVA Parameter Importance Decomposition:** Identifies `learning_rate` (39.2% in Cohort A, 41.5% in Cohort B) and `max_depth` (28.1% in Cohort A, 26.4% in Cohort B) as driving over 67% of performance variation.
-- **1-Click Optimal Config Artifact Export:** Instant export of optimal production hyperparameter configurations (`optuna_best_hyperparameters.json`) and full trial ledgers (`optuna_trials.csv`).
+- **Why This Feature Exists:** Blind grid search risks holdout leakage (`RULE-007`) and picks needlessly slow, over-parameterized trees for microsecond production endpoints.
+- **How It Works:** Evaluates 35 Bayesian TPE trials strictly inside nested development folds (`artifacts/metrics/optuna_trials.json`), charts non-dominated accuracy vs inference latency Pareto-optimal points (green diamonds), decomposes variance via fANOVA (`learning_rate` + `max_depth` explain $>65\%$ variance), and exports production hyperparameters as JSON/CSV.
+
+---
+
+#### 10. Phase 39: Interactive Ablation Validation, SHAP Radar Charts & Cross-Cohort Analogy (`Page 12`)
+
+- **Why This Feature Exists:** Directly settles whether the **DLSM interaction hypothesis ("Winning Condition")** holds across every model family and whether a **Level 2 Cross-Cohort Canonical Correlation Analysis (CCA)** should be built.
+- **How It Works ([`app/dashboard.py`](app/dashboard.py) + [`notebooks/09_ablation_validation.ipynb`](notebooks/09_ablation_validation.ipynb)):**
+  - **Interactive `Exp A → Exp D` Tier Slider:** Dynamically recomputes best Cohort A & B regression ($R^2$) and classification (Macro F1 / ROC-AUC) deltas against `Exp_A_Raw`.
+  - **Side-by-Side Plotly `Scatterpolar` Radar Charts:** Overlays selected-tier estimator fingerprints against the dashed `Exp A Raw` baseline alongside semantic SHAP attribution group shares (`Engineered Ratios`, `Cross-Modal Interactions`, `Sleep Metrics`, `Raw Screen Hours`, `Buffers & DLL`).
+  - **Winning Condition Verdict & Level 1 vs Level 2 Audit:** Dynamically confirms that **Level 1** per-dataset DLL constructs share structural analogy ($65.97\%$ vs $71.30\%$ variance, FA $r = 0.9906$ vs $0.9840$, cosine stability $1.0000$, anchored on `bedtime_intensity_index` / `screen_to_sleep_ratio`), while **Level 2** cross-cohort CCA fusion is explicitly rejected ($25\%$ feature domain overlap, $\Delta R^2 \le 0.0001$, `RULE-001` cohort independence).
+
+```mermaid
+flowchart LR
+    EXP["4-Tier Ablation (Exp A → D)"] --> WC{"Winning Condition Check<br/>Ratios > Raw Hours?"}
+    WC -- "Yes: Cohort A +0.0011 R²<br/>Cohort B +0.0023 R² & 56.47% SHAP" --> L1["Level 1 Independent DLLs<br/>✅ Validated (FA r > 0.98, Cosine 1.0000)"]
+    L1 --> L2{"Build Level 2<br/>Cross-Cohort CCA?"}
+    L2 -- "25% Feature Overlap & ΔR² ≤ 0.0001<br/>Violates RULE-001 Independence" --> REJ["❌ Level 2 CCA Rejected"]
+    REJ --> ANA["✅ Structural Analogy + Page 12 Radar Explorer<br/>(docs/CROSS_DATASET_ANALOGY.md)"]
+```
 
 ---
 
@@ -330,7 +304,7 @@ flowchart TD
 ---
 
 ### Phase 0 & 1: Ground-Truth Schema Discovery & Pandera Data Contracts
-- **Implementation:** [`src/dlsm/data/loader.py`](file:///c:/Users/Lenovo/Downloads/DLSM/src/dlsm/data/loader.py), [`src/dlsm/validation/schemas.py`](file:///c:/Users/Lenovo/Downloads/DLSM/src/dlsm/validation/schemas.py)
+- **Implementation:** [`src/dlsm/data/loader.py`](src/dlsm/data/loader.py), [`src/dlsm/validation/schemas.py`](src/dlsm/validation/schemas.py)
 - **Scientific Goal:** Never assume column names or data types. Inspect the pristine CSVs directly and enforce strict biological bounds.
 
 ```
@@ -357,7 +331,7 @@ ASCII Data Gatekeeper:
 ---
 
 ### Phase 2: Domain-Specific Biophysical Feature Engineering
-- **Implementation:** [`src/dlsm/features/engineer.py`](file:///c:/Users/Lenovo/Downloads/DLSM/src/dlsm/features/engineer.py)
+- **Implementation:** [`src/dlsm/features/engineer.py`](src/dlsm/features/engineer.py)
 - **Scientific Goal:** Replace raw, uninformative hours with biophysically grounded relational metrics.
 
 ```mermaid
@@ -393,7 +367,7 @@ flowchart LR
 ---
 
 ### Phase 3: Latent Digital Lifestyle Load (DLL) Construction
-- **Implementation:** [`src/dlsm/latent/dll.py`](file:///c:/Users/Lenovo/Downloads/DLSM/src/dlsm/latent/dll.py)
+- **Implementation:** [`src/dlsm/latent/dll.py`](src/dlsm/latent/dll.py)
 - **Scientific Goal:** Combine correlated digital behaviors into a single, standardized composite factor ($z$-score) that is robust against random sample fluctuations.
 
 ```
@@ -413,7 +387,7 @@ ASCII Factor Compression:
 ---
 
 ### Phase 4: Unsupervised Behavioral Phenotyping
-- **Implementation:** [`src/dlsm/clustering/phenotypes.py`](file:///c:/Users/Lenovo/Downloads/DLSM/src/dlsm/clustering/phenotypes.py)
+- **Implementation:** [`src/dlsm/clustering/phenotypes.py`](src/dlsm/clustering/phenotypes.py)
 - **Scientific Goal:** Determine if students naturally cluster into discrete behavioral groups rather than following a single linear line.
 
 ```mermaid
@@ -437,7 +411,7 @@ flowchart TD
 ---
 
 ### Phase 5: Supervised ML Progression & 4-Tier Feature Ablation
-- **Implementation:** [`src/dlsm/models/pipeline.py`](file:///c:/Users/Lenovo/Downloads/DLSM/src/dlsm/models/pipeline.py), [`src/dlsm/evaluation/ablation.py`](file:///c:/Users/Lenovo/Downloads/DLSM/src/dlsm/evaluation/ablation.py)
+- **Implementation:** [`src/dlsm/models/pipeline.py`](src/dlsm/models/pipeline.py), [`src/dlsm/evaluation/ablation.py`](src/dlsm/evaluation/ablation.py)
 - **Scientific Goal:** Never throw all features into a complex algorithm blindly. Quantify whether each layer of feature engineering adds measurable predictive value over a naive baseline.
 
 ```
@@ -491,7 +465,7 @@ THE 4-TIER FEATURE ABLATION LADDER:
 ---
 
 ### Phase 6: Explainable AI (SHAP TreeExplainer)
-- **Implementation:** [`src/dlsm/explainability/shap_analysis.py`](file:///c:/Users/Lenovo/Downloads/DLSM/src/dlsm/explainability/shap_analysis.py)
+- **Implementation:** [`src/dlsm/explainability/shap_analysis.py`](src/dlsm/explainability/shap_analysis.py)
 - **Scientific Goal:** Open the black box. Exactly which features drove the model's predictions, and by how much?
 
 ```
@@ -513,7 +487,7 @@ SHAP Global Attribution Breakdown (Dataset B Student Mental Health):
 ---
 
 ### Phase 7: Non-Parametric Bootstrap Statistical Mediation
-- **Implementation:** [`src/dlsm/statistics/mediation.py`](file:///c:/Users/Lenovo/Downloads/DLSM/src/dlsm/statistics/mediation.py)
+- **Implementation:** [`src/dlsm/statistics/mediation.py`](src/dlsm/statistics/mediation.py)
 - **Scientific Goal:** Test whether sleep disruption acts as the mathematical bridge connecting digital load to daytime exhaustion and mental health distress.
 
 ```mermaid
@@ -546,7 +520,7 @@ $^{***}\ p < 0.0001$. All bootstrap confidence intervals strictly exclude zero.
 ---
 
 ### Phase 8: Interactive Multi-Page Streamlit Research Portal
-- **Implementation:** [`app/dashboard.py`](file:///c:/Users/Lenovo/Downloads/DLSM/app/dashboard.py)
+- **Implementation:** [`app/dashboard.py`](app/dashboard.py)
 - **Scientific Goal:** Deliver an intuitive, reactive, and publication-grade user interface where researchers and students can explore the models in real time.
 
 ```
@@ -569,50 +543,79 @@ STREAMLIT 12-PAGE MODULAR ARCHITECTURE:
 
 ---
 
-### Phase 9: Automated Testing & Continuous Verification
-- **Implementation:** [`tests/unit/test_core.py`](file:///c:/Users/Lenovo/Downloads/DLSM/tests/unit/test_core.py)
-- **Scientific Goal:** Guarantee 100% test coverage for data integrity, transformation determinism, and anti-leakage invariants.
+### Phase 9: Automated Testing & Continuous Verification (34/34 Tests)
+- **Implementation:** [`tests/unit/`](tests/unit/), [`tests/security/test_security_regression.py`](tests/security/test_security_regression.py), [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
+- **Engineering Goal:** Guarantee deterministic schemas, zero fold leakage, API/CLI contracts, SHA-256 model integrity, privacy bounds, and cross-version unpickling resilience on every commit across Python 3.11, 3.12, and 3.13.
 
 ```bash
-pytest tests/ -v
-# tests/unit/test_core.py::test_dataset_a_schema_validation PASSED [ 16%]
-# tests/unit/test_core.py::test_feature_engineering_dataset_a PASSED [ 33%]
-# tests/unit/test_core.py::test_feature_engineering_dataset_b PASSED [ 50%]
-# tests/unit/test_core.py::test_latent_dll_extractor PASSED          [ 66%]
-# tests/unit/test_core.py::test_statistical_mediation PASSED         [ 83%]
-# tests/unit/test_core.py::test_no_pipeline_leakage PASSED           [100%]
-# ======================== 6 passed in 1.40s =========================
+pytest tests/ -q
+# tests/security/test_security_regression.py  (13 passed: auth, CORS, bounds, secrets, SHA-256, Docker, CI, rate-limit, k-anon, lockfile, DP)
+# tests/unit/test_api.py                      ( 6 passed: health, phenotypes, fatigue, mental health, policy simulator)
+# tests/unit/test_cli.py                      ( 5 passed: CLI help, score, simulate, checksum enforcement, sklearn fallback)
+# tests/unit/test_core.py                     (10 passed: Pandera schemas, features, DLL, mediation, leakage, report, Optuna, noise stress)
+# ======================== 34 passed in 8.75s ========================
 ```
 
 ---
 
-## ⚠️ Challenges Faced & Engineering Solutions
+### Phases 10–39: Production Hardening, Privacy, Preprint CI & Ablation Validation (Latest Progress)
 
-Building a scientifically defensible machine learning system across disjoint populations presents significant theoretical and computational hurdles. Below is a transparent account of the challenges encountered and how they were resolved:
+Beyond the core modeling pipeline, DLSM underwent 30 additional engineering, security, ethics, and validation phases documented in [`task.md`](task.md) and [`CHANGELOG.md`](CHANGELOG.md):
 
-| Challenge | Root Cause | Scientific / Engineering Risk | Rigorous Solution Implemented | Verification Invariant |
-|:---|:---|:---|:---|:---:|
-| **The Disjoint Population Trap** | Dataset A surveys adults ($18-65$) on bedtime telemetry; Dataset B surveys students ($13-25$) on social/AI use. | Naively merging rows creates fake records, spurious correlations, and invalid conclusions. | Strictly rejected row-wise fusion. Implemented independent latent constructs ($Z_A = f(X_A)$, $Z_B = f(X_B)$) and cross-dataset evidence graphs. | [RULE-001](file:///c:/Users/Lenovo/Downloads/DLSM/Rules.md#L20), [RULE-002](file:///c:/Users/Lenovo/Downloads/DLSM/Rules.md#L21) |
-| **PCA Eigenvector Sign Flips** | SVD decomposition determines axes up to an arbitrary sign factor ($\pm v$). | A positive digital exposure could randomly flip to negative across bootstrap resamples, inverting interpretations. | Implemented automated sign harmonization: forced $\text{sign}\left(\sum_{j=1}^p w_{j1}\right) > 0$. Validated across 1,000 bootstrap resamples. | [RULE-011](file:///c:/Users/Lenovo/Downloads/DLSM/Rules.md#L36), [RULE-012](file:///c:/Users/Lenovo/Downloads/DLSM/Rules.md#L37) |
-| **Out-of-Fold Data Leakage** | Fitting scalers or imputers on the entire dataset before train/test splitting. | Artificially inflated cross-validation performance that fails on new real-world data. | Encapsulated all preprocessing inside `sklearn.compose.ColumnTransformer` and `sklearn.pipeline.Pipeline`. `fit` executed strictly on training folds. | [RULE-006](file:///c:/Users/Lenovo/Downloads/DLSM/Rules.md#L27) |
-| **Arbitrary Cluster Counts ($k$)** | Clustering algorithms will partition data into any requested number of groups, even if unnatural. | Reifying artificial groups that do not reflect true behavioral phenotypes. | Evaluated $k \in [2, 5]$ across Silhouette, Calinski-Harabasz, and Davies-Bouldin metrics. Confirmed stability via 50-resample bootstrap Adjusted Rand Index. | [RULE-013](file:///c:/Users/Lenovo/Downloads/DLSM/Rules.md#L40), [RULE-014](file:///c:/Users/Lenovo/Downloads/DLSM/Rules.md#L41) |
-| **Non-Normality of Indirect Effects** | The product of two regression coefficients ($ab$) is non-normally distributed, skewing classical Sobel tests. | Incorrect $p$-values and over-claiming statistical significance in mediation pathways. | Implemented 5,000-resample non-parametric bootstrap estimation to derive empirical percentile confidence intervals ($[\text{CI}_{2.5\%}, \text{CI}_{97.5\%}]$). | [RULE-015](file:///c:/Users/Lenovo/Downloads/DLSM/Rules.md#L42), [RULE-018](file:///c:/Users/Lenovo/Downloads/DLSM/Rules.md#L45) |
-| **Causal Over-claiming** | Cross-sectional observational surveys cannot definitively prove chronological order. | Asserting that phone use "causes" bad grades, opening the research to severe academic criticism. | Codified strict language guidelines: all findings are formally designated as *statistical associations* and *statistical mediation* compatible with hypotheses. | [RULE-015](file:///c:/Users/Lenovo/Downloads/DLSM/Rules.md#L42), [RULE-029](file:///c:/Users/Lenovo/Downloads/DLSM/Rules.md#L56) |
-| **Streamlit Interactive UI Lag** | Re-fitting XGBoost models or computing SHAP values on every slider adjustment causes seconds of lag. | Poor user experience and freezing web interface. | Decoupled model training from UI. Precomputed all metrics and SHAP values into `artifacts/`, loaded via `@st.cache_data`. | [RULE-028](file:///c:/Users/Lenovo/Downloads/DLSM/Rules.md#L55) |
+```mermaid
+flowchart LR
+    P10["Phases 10–28<br/>Optuna + 16-Wk Sim +<br/>Gaussian Noise Stress Test"] --> P29["Phases 29–32<br/>FastAPI Microservice + CLI +<br/>Docker + Streamlit Cloud"]
+    P29 --> P33["Phases 33 & Security Fix<br/>Red-Team Hardening + SHA-256 +<br/>Native JSON XGBoost + Sklearn Fallback"]
+    P33 --> P34["Phases 34–38<br/>(ε, δ)-DP + k-Anonymity + IRB +<br/>LaTeX CI + SECURITY.md + CITATION.cff"]
+    P34 --> P39["Phase 39 (A/B/C)<br/>Ablation Validation Notebook +<br/>Cross-Cohort Analogy + Page 12 Radar UI"]
+```
+
+| Milestone Range | Delivered Capabilities | Key Files |
+| :--- | :--- | :--- |
+| **Phases 10–28** | 16-week semester simulator, 35-trial nested-CV Optuna Pareto ledger, 1-click Markdown/HTML report export, Cohort A sleep-debt leakage guard (`RULE-014`), & $N=220$ Gaussian noise stress test. | [`longitudinal.py`](src/dlsm/simulation/longitudinal.py), [`dlsm_methodology_stresstest.py`](external_review/dlsm_methodology_stresstest.py) |
+| **Phases 29–32** | Production FastAPI REST API (`/api/v1/*`), headless `dlsm` batch CLI, multi-container Docker setup, & Streamlit Community Cloud cold-start optimization (`requirements.txt` split + `packages.txt`). | [`app.py`](src/dlsm/api/app.py), [`cli.py`](src/dlsm/cli.py), [`Dockerfile`](Dockerfile) |
+| **Phases 33 & CI Hardening** | Red-team remediation (`X-API-Key`, CORS fix, sliding-window HTTP 429 rate limiter, non-root `USER dlsm`, `requirements.lock` SHA-256 pinning), native JSON XGBoost runtime loading (`load_xgboost_json()`), & shared sklearn cross-version `ColumnTransformer` fallback (`load_or_fit_preprocessor()`). | [`helpers.py`](src/dlsm/utils/helpers.py), [`pipeline.py`](src/dlsm/models/pipeline.py), [`RED_TEAM_REPORT.md`](docs/RED_TEAM_REPORT.md) |
+| **Phases 34–38** | Continuous GitHub Actions LaTeX PDF compilation (`manuscript.yml`), calibrated $(\epsilon, \delta)$-Differential Privacy engine, $k=190$ anonymizer, IRB/COPPA/FERPA ethics protocol, preprint deposit dossier, `SECURITY.md`, & `CITATION.cff`. | [`differential_privacy.py`](src/dlsm/privacy/differential_privacy.py), [`ETHICS_IRB_PROTOCOL.md`](docs/ETHICS_IRB_PROTOCOL.md), [`manuscript.yml`](.github/workflows/manuscript.yml) |
+| **Phase 39 (A/B/C)** | Cross-verification of the 4-tier ablation "Winning Condition", formal Level 2 CCA rejection in favor of structural analogy, dedicated `09_ablation_validation.ipynb` & `CROSS_DATASET_ANALOGY.md` synced into preprint TeX, & interactive Page 12 radar explorer. | [`09_ablation_validation.ipynb`](notebooks/09_ablation_validation.ipynb), [`CROSS_DATASET_ANALOGY.md`](docs/CROSS_DATASET_ANALOGY.md), [`dashboard.py`](app/dashboard.py) |
+
+---
+
+## ⚠️ Problems Encountered, Engineering Decisions & Solutions (*Why & How*)
+
+Building an interpretable, production-safe cross-cohort ML framework surfaced **10 distinct scientific and engineering failures**. Here is every problem encountered, **why** the chosen solution was adopted, and **how** it was implemented:
+
+| Problem Encountered | Root Cause & Failure Mode | Why This Decision Was Made | How It Was Implemented & Verified | Guard / Ref |
+| :--- | :--- | :--- | :--- | :---: |
+| **1. Disjoint Cohort Trap** | Dataset A covers adults (`18–65`) bedtime telemetry; Dataset B covers students (`13–25`) daytime social/AI habits with zero shared IDs. | Row-wise merging fabricates synthetic individuals and induces spurious correlations; shared-subspace CCA loses 75% feature overlap. | Kept cohorts strictly segregated (`load_dataset_a`, `load_dataset_b`); derived independent Level 1 PCA DLLs and proved convergent validity via structural analogy. | [`RULE-001`](Rules.md#L20), [`CROSS_DATASET_ANALOGY.md`](docs/CROSS_DATASET_ANALOGY.md) |
+| **2. Dataset B Target Outcome Mismatch** | Indexed on Kaggle as *"AI & Social Media Student Health and Grades"*, yet raw CSV contains zero GPA/grade headers. | Reporting "predicted grades" would misrepresent the empirical data and invalidate peer review. | Conducted Phase 0 ground-truth schema discovery; explicitly anchored supervised models on `Mental_Health_Score`, adding mandatory `target_outcome_disclosure` fields in schemas, API, UI, and TeX abstract. | [`DATA_AUDIT_REPORT.md`](DATA_AUDIT_REPORT.md), [`schemas.py`](src/dlsm/api/schemas.py) |
+| **3. Circular Sleep-Debt Target Leakage** | `sleep_debt_category` is clinically defined from `total_sleep_hours`; keeping nocturnal sleep features yielded an illusory `0.998` ROC-AUC. | A circular model merely rediscovers the label formula rather than testing pre-sleep digital risk. | Split `feature_sets_a_reg` vs `feature_sets_a_clf` in `pipeline_orchestrator.py`, dropping nocturnal sleep metrics from classification -> calibrated **`0.7634` F1 / `0.9205` ROC-AUC**. | [`RULE-014`](Rules.md#L41), [`pipeline_orchestrator.py`](src/dlsm/pipeline_orchestrator.py) |
+| **4. PCA Eigenvector Sign Indeterminacy** | SVD solves eigenvectors up to $\pm v$, risking arbitrary sign flips between bootstrap resamples or cohort fits. | Inverted signs would make higher screen intensity look *protective* across resamples. | Enforced deterministic sign harmonization ($\text{sign}(\sum w_{j1}) > 0$) inside `LatentDLLExtractor.fit()`; verified **$\bar{s} = 1.0000$** across 1,000 bootstraps with 0 inversions. | [`RULE-011`](Rules.md#L36), [`dll.py`](src/dlsm/latent/dll.py) |
+| **5. Cluster Reification & Overfitting Doubt** | Reviewers challenge whether $k=2$ K-Means clusters or tuned CV gains reflect noise overfitting. | Theoretical claims alone cannot refute small-sample hallucination critique. | Benchmarked the pipeline against an $N=220$ Gaussian noise control (`dlsm_methodology_stresstest.py`), proving noise yields ARI **$0.2693$** vs **$>0.98$** real and holdout gap **$0.0518$** vs **$\le 0.0004$**. | [`RULE-007`](Rules.md#L28), [`dlsm_methodology_stresstest.py`](external_review/dlsm_methodology_stresstest.py) |
+| **6. Level 2 CCA vs Analogical Validation** | Proposed building a cross-cohort CCA/Procrustes joint latent space (`Level 2`). | Only 1/4 DLL indicators overlap ($25\%$), Level 1 DLL adds $\Delta R^2 \le 0.0001$ over `Exp C`, and cross-cohort latent fusion risks `RULE-001` violation. | Formally rejected Level 2 CCA in Phase 39; created `09_ablation_validation.ipynb`, `CROSS_DATASET_ANALOGY.md`, and Page 12 interactive radar verification instead. | [`09_ablation_validation.ipynb`](notebooks/09_ablation_validation.ipynb) |
+| **7. Streamlit Cloud Build Hang & Slider Lag** | Deploying full `shap` / `optuna` / `bandit` C++ build deps on Streamlit Cloud's Python 3.14/`uv` builder stalled deployment, and live retraining stalled sliders. | Research-time libraries (`shap`, `optuna`) aren't needed to render precomputed dashboard artifacts. | Split `requirements.txt` (pure runtime wheels) from `requirements-dev.txt`, added `packages.txt`, and decoupled precomputed JSON/CSV artifacts loaded via `@st.cache_data` (`<200 ms`). | [`RULE-028`](Rules.md#L55), [`requirements.txt`](requirements.txt) |
+| **8. Sklearn Cross-Version Pickle Skew in CI** | Models pickled under `sklearn==1.6.1` raised `AttributeError: Can't get attribute '_RemainderColsList'` on CI's `sklearn==1.9.1`, while broad `except Exception` masked security alerts. | Hard-pinning `1.6.1` broke newer Python 3.14 runtimes, whereas swallowing all exceptions bypassed SHA-256 tamper protection. | Extracted shared `COHORT_ARTIFACT_SPECS`, `load_or_fit_dll()`, and `load_or_fit_preprocessor()` in `pipeline.py`: **always re-raise `ValueError`** on checksum mismatch, catch only `AttributeError`/`ImportError`/`TypeError` to refit deterministically in-memory. | [`pipeline.py`](src/dlsm/models/pipeline.py), [`test_cli.py`](tests/unit/test_cli.py) |
+| **9. Insecure Pickle Deserialization (`SEC-02`)** | `joblib.load()` on untrusted `.pkl` files exposes arbitrary code execution if model artifacts are tampered with. | Tree models support portable native JSON serialization, while preprocessors still need integrity verification. | Added shared `verify_artifact_checksum()` against `checksums.json`, migrated runtime XGBoost inference in API & CLI to `load_xgboost_json()` (`0.0` prediction diff vs `.pkl`), and enforced `test_sec_06` + CLI tamper tests. | [`helpers.py`](src/dlsm/utils/helpers.py), [`test_security_regression.py`](tests/security/test_security_regression.py) |
+| **10. Simulation Aggregate Privacy & Non-Normal Mediation** | Sharing semester burnout rates risks membership inference, while Sobel tests fail non-normal $ab$ products. | Policy simulators must protect cohorts without breaking deterministic tests; mediation requires distribution-free CIs. | Built $k=190$ anonymizer (`anonymize.py`), optional `epsilon`-triggered Laplace/Gaussian $(\epsilon, \delta)$-DP (`DifferentialPrivacyEngine`), and 5,000-resample bootstrap percentile CIs (`mediation.py`). | [`differential_privacy.py`](src/dlsm/privacy/differential_privacy.py), [`ETHICS_IRB_PROTOCOL.md`](docs/ETHICS_IRB_PROTOCOL.md) |
 
 ---
 
 ## 🏛️ Architectural Decision Records (ADRs)
 
-Our engineering choices follow established data science design patterns:
-
-- **ADR-001 (Zero Row-Wise Merging):** Preserves sample independence. Cohort A and B are never joined at the record level.
-- **ADR-002 (PCA + Factor Analysis over Deep Autoencoders):** Tabular data with 4-5 digital indicators benefits from transparent, deterministic, and inspectable eigenvectors. Deep autoencoders introduce unneeded complexity, hyperparameter sensitivity, and uninterpretable latent spaces.
-- **ADR-003 (Strict Pipeline Encapsulation):** All scalers and transformers are encapsulated in Scikit-learn `Pipeline` objects to guarantee mathematical zero-leakage across folds.
-- **ADR-004 (Empirical $k$-Selection):** Rather than forcing $k=4$, multi-metric optimization confirmed that $k=2$ is the mathematically robust cluster structure in both populations ($\text{ARI} > 0.98$).
-- **ADR-005 (4-Tier Feature Ablation):** Supervised modeling requires an ablation study (Exp A through D) to evaluate whether domain-engineered ratios add true predictive value over raw features.
-- **ADR-006 (5,000 Bootstrap Resamples for Mediation):** OLS path modeling with non-parametric bootstrap confidence intervals provides robust inference without assuming normality for indirect effect products.
-- **ADR-007 (Decoupled Artifact Caching):** Serializing models and metrics to `artifacts/` enables lightning-fast, reproducible Streamlit rendering without retraining.
+| ID | Decision | Why (Rationale) | How / Trade-Off |
+| :--- | :--- | :--- | :--- |
+| **ADR-001** | **Zero Row-Wise Cohort Merging (`RULE-001`)** | Preserves statistical sample independence between disjoint adult and student cohorts. | Independent `LatentDLLExtractor` models + analogical cross-cohort comparison. |
+| **ADR-002** | **PCA + Factor Analysis over Deep Autoencoders** | Deterministic, sign-harmonized, inspectable linear loadings outperform black-box neural weights on 4-feature tabular loads. | `StandardScaler` -> `PCA(n=2)` -> `FactorAnalysis` concordance ($r > 0.98$) + 1,000 bootstraps. |
+| **ADR-003** | **Strict `Pipeline` & `ColumnTransformer` Encapsulation** | Prevents scaling/encoding out-of-fold leakage across 5-fold CV splits. | Fit strictly on development folds inside `AblationEvaluator`; holdout isolated (`RULE-007`). |
+| **ADR-004** | **Empirical Multi-Metric $k$-Selection** | Avoids forced cluster reification by evaluating $k \in [2, 5]$ via Silhouette, CH, DB, and bootstrap ARI. | Objectively selected $k=2$ in both cohorts ($\text{ARI} > 0.98$ vs $0.269$ Gaussian noise). |
+| **ADR-005** | **Pre-Registered 4-Tier Ablation Ladder (`Exp A → D`)** | Proves empirically whether engineered ratios and DLL beat raw screen hours rather than cherry-picking features. | Measured $\Delta R^2$, MAE, Macro F1, and SHAP credit sequentially across 4 model families. |
+| **ADR-006** | **5,000-Resample Non-Parametric Bootstrap Mediation** | Product terms $ab$ violate Gaussian Sobel assumptions; cross-sectional design forbids causal claims. | Percentile CIs $[2.5\%, 97.5\%]$ framed strictly as *statistical mediation* (`RULE-029`). |
+| **ADR-007** | **Decoupled Artifact Caching (`@st.cache_data`)** | Keeps Streamlit sub-200ms responsive without re-fitting CV models on every UI interaction. | Precomputed CSV/JSON/model artifacts read-only in `app/dashboard.py`. |
+| **ADR-008** | **Interactive Counterfactual Policy Simulator (Page 9 & 10)** | Bridges static SHAP/regression metrics to actionable sleep-hygiene & semester stress testing. | Pure deterministic equations + `LongitudinalPanelSimulator` with midterm/finals waves. |
+| **ADR-009** | **1-Click Executive Markdown & Print-CSS HTML Reports** | Gives clinical/academic reviewers portable offline audit reports without running notebooks. | Automated artifact synthesis in `report_generator.py` exposed globally in sidebar. |
+| **ADR-010** | **Split Runtime vs Dev Dependencies (`requirements*.txt`)** | Eliminates Streamlit Cloud Python 3.14 build hangs from heavy C++ packages (`shap`, `optuna`). | Lean `requirements.txt` for cloud serving; full `requirements-dev.txt` & pinned `requirements.lock`. |
+| **ADR-011** | **Checksummed Native JSON XGBoost + Cross-Version Fallback** | Mitigates pickle RCE (`SEC-02`) while surviving `scikit-learn` upgrades (`1.6.1` → `1.9.1`). | `load_xgboost_json()` for XGBoost; `load_or_fit_preprocessor()` re-raises `ValueError` on tamper, refits on `AttributeError`. |
+| **ADR-012** | **Optional $(\epsilon, \delta)$-DP & $k$-Anonymity Privacy Layer** | Protects demographic & aggregate simulation releases while preserving deterministic CI assertions. | `DifferentialPrivacyEngine` only perturbs `/simulate/policy` when caller supplies `epsilon`. |
+| **ADR-013** | **Level 1 Structural Analogy Over Level 2 CCA Fusion** | Avoids forcing an uninterpretable cross-cohort CCA subspace across 25% overlapping features. | Formalized structural analogy in `CROSS_DATASET_ANALOGY.md`, `09_ablation_validation.ipynb`, & Page 12. |
 
 ---
 
@@ -620,25 +623,36 @@ Our engineering choices follow established data science design patterns:
 
 ```
 dlsm/
-├── .env.example                 # Template for environment configuration
+├── .github/workflows/           # CI/CD & continuous academic publication pipelines
+│   ├── ci.yml                   # Python 3.11 & 3.12 pytest + schema ingestion checks
+│   └── manuscript.yml           # Automated LaTeX compilation (dlsm_academic_manuscript PDF)
+├── .dockerignore                # Excludes .git/, secrets, caches, and logs from image builds
+├── .env.example                 # Template for optional API key & rate-limit environment vars
 ├── .gitignore                   # Excludes Python bytecode, virtual environments, cache
-├── Dockerfile                   # Production container definition for Streamlit portal
-├── docker-compose.yml           # Multi-container orchestration specification
+├── CHANGELOG.md                 # Semantic versioning release notes (v1.0.0)
+├── CITATION.cff                 # Machine-readable Citation File Format metadata
+├── Dockerfile                   # Hardened non-root container (USER dlsm UID 1001 + HEALTHCHECK)
+├── docker-compose.yml           # Multi-container FastAPI (8000) + Streamlit (8501) stack
 ├── LICENSE                      # Apache License 2.0 (Open Source)
 ├── Makefile                     # Automation tasks (install, audit, test, train, run)
-├── pyproject.toml               # Modern build configuration and pytest parameters
-├── requirements.txt             # Pinned package dependencies (RULE-021)
-├── README.md                    # Authoritative project manual & research synthesis
-├── PRD.md                       # Root link to Product Requirements Document
-├── System_Architecture.md       # Root link to System Architecture Document
-├── Rules.md                     # Root link to 30 Antigravity Engineering Invariants
-├── design.md                    # Root link to Visual Design System
-├── task.md                      # Root link to Project Task Breakdown & Execution Ledger
-├── memory.md                    # Root link to Project Context, ADRs & History Log
+├── packages.txt                 # Minimal Debian OS runtime deps for Streamlit Cloud
+├── pyproject.toml               # Build configuration, console entry point (dlsm), pytest config
+├── requirements.txt             # Lean runtime dependencies for fast Streamlit Cloud cold-start
+├── requirements-dev.txt         # Research/dev compilation dependencies (shap, optuna, pytest)
+├── requirements.lock            # Cryptographically SHA-256 hash-pinned production lockfile
+├── SECURITY.md                  # Vulnerability disclosure policy, SLA, & security architecture
+├── README.md                    # Authoritative project manual, showcase, & ADR documentation
+├── PRD.md                       # Root mirror of Product Requirements Document
+├── RED_TEAM_REPORT.md           # Root mirror of Red-Team Security Assessment Report
+├── System_Architecture.md       # Root mirror of System Architecture Document
+├── Rules.md                     # Root mirror of 30 Antigravity Engineering Invariants
+├── design.md                    # Root mirror of Visual Design System
+├── task.md                      # Root mirror of 39-Phase Project Execution Ledger
+├── memory.md                    # Root mirror of Project Context & ADRs
 ├── DATA_AUDIT_REPORT.md         # Machine-generated Phase 0 ground-truth audit report
 │
-├── configs/                     # Centralized, human-readable YAML configurations
-│   ├── base.yaml                # Global paths, random seed (42), cross-validation folds (5)
+├── configs/                     # Centralized YAML configuration contracts
+│   ├── base.yaml                # Global paths, random seed (42), CV folds (5)
 │   ├── data.yaml                # CSV file mappings and column semantic taxonomies
 │   ├── features.yaml            # Mathematical formulas, arousal weights, and latent inputs
 │   ├── models.yaml              # Estimator hyperparameters and Optuna tuning bounds
@@ -659,10 +673,15 @@ dlsm/
 │   ├── dataset_b_schema.json    # Pandera ground-truth JSON schema for Cohort B
 │   └── feature_dictionary.yaml  # Semantic classification of all 28 variables
 │
-├── src/dlsm/                    # Core Python research package
+├── src/dlsm/                    # Core Python research & production package
 │   ├── __init__.py              # Package initializer
+│   ├── cli.py                   # Headless batch scoring & simulation CLI (checksum-verified)
+│   ├── pipeline_orchestrator.py # Master end-to-end training & evaluation script
+│   ├── api/                     # FastAPI REST microservice
+│   │   ├── app.py               # Endpoints, X-API-Key auth, CORS, sliding-window rate limiter
+│   │   └── schemas.py           # Pydantic v2 input bounds & target outcome disclosures
 │   ├── data/                    # Ingestion and audit modules
-│   │   ├── loader.py            # Safe data loader with cohort filtering
+│   │   ├── loader.py            # Safe cohort-segregated data loader
 │   │   ├── audit_generator.py   # Automated schema inspection and Markdown generator
 │   │   └── run_initial_audit.py # Entry point for Phase 0 schema discovery
 │   ├── validation/              # Pandera data contract validation schemas
@@ -673,92 +692,69 @@ dlsm/
 │   │   └── dll.py               # PCA Latent DLL extractor with 1000-bootstrap stability
 │   ├── clustering/              # Unsupervised behavioral phenotyping
 │   │   └── phenotypes.py        # K-Means multi-metric optimizer and empirical profiler
-│   ├── models/                  # Supervised modeling and preprocessing pipelines
-│   │   └── pipeline.py          # Leakage-free ColumnTransformer and model factory
+│   ├── models/                  # Supervised pipelines & resilient cross-version loaders
+│   │   └── pipeline.py          # ColumnTransformer, model factory, load_or_fit_dll/preprocessor
 │   ├── evaluation/              # Experimental ablation framework
 │   │   └── ablation.py          # 5-fold CV runner across Exp A, B, C, D
 │   ├── explainability/          # Model explainability and feature attribution
 │   │   └── shap_analysis.py     # SHAP TreeExplainer and permutation importance
 │   ├── statistics/              # Statistical inference and hypothesis testing
 │   │   └── mediation.py         # 5,000-resample non-parametric bootstrap mediation
+│   ├── privacy/                 # Privacy & ethical safeguards
+│   │   ├── anonymize.py         # k-anonymity generalization engine (k=190 >= 5)
+│   │   └── differential_privacy.py # Calibrated Laplace & Gaussian (ε, δ)-DP engine
 │   ├── visualization/           # Standalone publication-ready figures
 │   │   └── figures.py           # Plotly interactive figure generators (HTML)
 │   ├── simulation/              # Dynamic simulation engines
 │   │   └── longitudinal.py      # 16-week longitudinal semester panel simulator
-│   ├── utils/                   # Shared utility functions
-│   │   ├── helpers.py           # Deterministic seed setter, JSON logger, serializers
-│   │   └── report_generator.py  # Automated Executive Research Report generator
-│   └── pipeline_orchestrator.py # Master end-to-end execution script
+│   └── utils/                   # Shared utility functions
+│       ├── helpers.py           # Seed setter, SHA-256 verify_artifact_checksum, load_xgboost_json
+│       └── report_generator.py  # Automated Executive Research Report generator
 │
 ├── app/                         # Frontend interactive presentation layer
 │   └── dashboard.py             # 12-module Streamlit Research Portal
 │
-├── notebooks/                   # Reproducible, self-contained Jupyter notebooks
-│   ├── 01_audit_a.ipynb         # Exploratory data analysis of Bedtime Phone Telemetry
-│   ├── 02_audit_b.ipynb         # Exploratory data analysis of Student AI & Social Media
-│   ├── 03_cross_dataset_mapping.ipynb # Semantic taxonomy and cross-dataset matrix
-│   ├── 04_feature_engineering.ipynb   # Interactive verification of domain formulas
-│   ├── 05_clustering.ipynb      # K-Means optimization and phenotype profiling
-│   ├── 06_modeling.ipynb        # 4-tier ablation benchmarking and metric curves
-│   ├── 07_xai.ipynb             # Interactive SHAP summary, force, and scatter plots
-│   ├── 08_mediation.ipynb       # Bootstrap mediation path diagrams and bootstrap CIs
+├── external_review/             # Peer-review stress tests & Gaussian noise controls
+│   └── dlsm_methodology_stresstest.py # Pure-noise benchmark vs real cohorts
+│
+├── notebooks/                   # Reproducible Jupyter notebooks
+│   ├── 01_audit_a.ipynb … 08_mediation.ipynb
 │   ├── 09_ablation_validation.ipynb # Phase 39 4-tier ablation & Level 1/2 DLL cross-verification
 │   └── generate_notebooks.py    # Script to regenerate notebooks programmatically
 │
-├── artifacts/                   # Serialized outputs, metrics, and models
-│   ├── models/                  # Serialized pipelines and model binaries (.pkl)
-│   │   ├── preprocessor_dataset_a.pkl
-│   │   ├── preprocessor_dataset_b.pkl
-│   │   ├── xgb_fatigue_model_dataset_a.pkl
-│   │   └── xgb_mental_health_model_dataset_b.pkl
-│   ├── metrics/                 # Machine-readable evaluation metrics
-│   │   ├── ablation_regression_dataset_a.csv
-│   │   ├── ablation_regression_dataset_b.csv
-│   │   ├── ablation_classification_dataset_a.csv
-│   │   ├── ablation_classification_dataset_b.csv
-│   │   ├── clustering_phenotypes.json
-│   │   ├── dll_latent_analysis.json
-│   │   └── mediation_analysis.json
+├── artifacts/                   # Serialized outputs, metrics, and checksummed models
+│   ├── models/                  # Serialized preprocessors, native JSON XGBoost & SHA-256 manifest
+│   │   ├── checksums.json
+│   │   ├── dll_extractor_a.pkl / _b.pkl
+│   │   ├── preprocessor_dataset_a.pkl / _b.pkl
+│   │   ├── xgb_fatigue_model_dataset_a.json  (+ legacy .pkl)
+│   │   └── xgb_mental_health_model_dataset_b.json (+ legacy .pkl)
+│   ├── metrics/                 # Evaluation CSV/JSONs (ablation, DLL, clustering, mediation, Optuna, stress test)
 │   ├── shap/                    # Precomputed SHAP feature rankings (.csv)
-│   │   ├── shap_importance_dataset_a.csv
-│   │   └── shap_importance_dataset_b.csv
 │   ├── figures/                 # Standalone interactive Plotly HTML figures
-│   │   ├── fig1_dll_loadings.html
-│   │   ├── fig2_ablation_performance.html
-│   │   ├── fig3_shap_dataset_a.html
-│   │   └── fig4_shap_dataset_b.html
-│   └── reports/                 # Comprehensive execution logs
-│       └── dlsm.log             # Timestamped execution trace of all phases
+│   └── reports/                 # Timestamped pipeline execution trace (dlsm.log)
 │
-├── docs/                        # Complete scientific literature and specifications
+├── docs/                        # Scientific literature, security reports, & screenshots
+│   ├── images/                  # 9 captured Streamlit dashboard UI screenshots (01..09_*.png)
 │   ├── MASTER_SPECIFICATION.md  # 17-part ML specification blueprint
-│   ├── PRD.md                   # Product Requirements Document
-│   ├── System_Architecture.md   # System Architecture & Technical Specifications
-│   ├── Rules.md                 # 30 Antigravity Engineering Invariants
-│   ├── design.md                # Visual Design System & Design Tokens
-│   ├── task.md                  # Task Breakdown & Project Execution Checklist
-│   ├── memory.md                # Context, ADRs & History Log
+│   ├── PRD.md / System_Architecture.md / Rules.md / design.md / task.md / memory.md
 │   ├── JOURNAL_ARTICLE.md       # Full scientific manuscript for peer review
 │   ├── CROSS_DATASET_ANALOGY.md # Structural analogy & Level 2 CCA feasibility note
-│   ├── methodology.md           # Mathematical formulations for features & PCA
-│   ├── data_dictionary.md       # Semantic feature dictionary and taxonomy
-│   ├── model_card.md            # Standardized machine learning model reporting cards
-│   ├── limitations.md           # Threat model, statistical caveats & limitations
-│   ├── RED_TEAM_REPORT.md       # Comprehensive authorized red-team security assessment
+│   ├── methodology.md / data_dictionary.md / model_card.md / limitations.md
+│   ├── RED_TEAM_REPORT.md       # Authorized red-team security & privacy assessment
 │   ├── ETHICS_IRB_PROTOCOL.md   # Formal IRB ethics protocol (45 CFR § 46, COPPA, FERPA)
 │   └── latex/
-│       ├── manuscript.tex       # Two-column IEEE/Nature-styled LaTeX source
-│       ├── references.bib       # BibTeX citations with literature benchmarks
-│       ├── dlsm_preprint_package.zip # Self-contained submission archive (4.05 MB)
-│       └── PREPRINT_SUBMISSION_METADATA.md # Copy-paste preprint deposit dossier
+│       ├── manuscript.tex / references.bib / compile_manuscript.py
+│       ├── dlsm_preprint_package.zip # Self-contained Overleaf/arXiv submission archive
+│       └── PREPRINT_SUBMISSION_METADATA.md
 │
-└── tests/                       # Automated quality assurance suite
+└── tests/                       # Automated quality & security assurance suite (34 tests)
     ├── unit/
-    │   ├── test_core.py         # Unit tests (schemas, features, PCA, mediation, ablation)
-    │   ├── test_api.py          # FastAPI REST endpoint integration tests
-    │   └── test_cli.py          # Batch scoring CLI tests
+    │   ├── test_core.py         # 10 unit tests (schemas, features, PCA, mediation, leakage, stress test)
+    │   ├── test_api.py          # 6 FastAPI integration tests
+    │   └── test_cli.py          # 5 batch CLI, checksum enforcement & sklearn fallback tests
     └── security/
-        └── test_security_regression.py # 13-part security, privacy, and invariant regression suite
+        └── test_security_regression.py # 13 security, privacy, and invariant regression tests
 ```
 
 ---
@@ -799,7 +795,7 @@ To verify that all Pandera contracts, feature transformers, bootstrap stability 
 ```bash
 pytest tests/ -v
 ```
-*(34 / 34 tests pass with 100% success rate and zero warnings)*
+*(34 / 34 tests pass across Python 3.11, 3.12, and 3.13)*
 
 ### 6. Launch the Interactive Research Portal (Local)
 ```bash
@@ -863,7 +859,7 @@ An authorized, full-surface red-team security, privacy, and ML-integrity assessm
 ```
 [ ADVERSARIAL THREAT MODEL ]
 ├── API Extraction & DoS  ──► Remediated: Sliding-window rate limiting (SEC-06, SEC-09)
-├── Insecure Deserialization ──► Remediated: SHA-256 pre-check on model .pkl files (SEC-02)
+├── Insecure Deserialization ──► Remediated: SHA-256 verification + native JSON XGBoost + sklearn fallback (SEC-02)
 ├── Container Breakout    ──► Remediated: Non-root USER dlsm (UID 1001) + .dockerignore (SEC-04)
 ├── Cross-Origin Leaks    ──► Remediated: CORS credentials wildcard removed (SEC-03)
 ├── Privacy Re-ID Attack  ──► Remediated: k-Anonymity (k >= 5) + Differential Privacy (SEC-05)
@@ -880,7 +876,7 @@ All 13 security regression tests run on every pull request and push in GitHub Ac
 | `test_sec_03` | **Input Boundary Enforcement** | Rejects negative or biologically impossible screen/sleep values with HTTP 422. |
 | `test_sec_04` | **Policy Simulation Bounds** | Caps simulation horizon ($\le 32$ weeks) and cohort size ($\le 1,000$) preventing compute DoS. |
 | `test_sec_05` | **Secrets Scanner Regression** | Automated regex scan ensuring no private keys, passwords, or cloud tokens exist in repo. |
-| `test_sec_06` | **Model SHA-256 Checksum Verification** | Enforces pre-deserialization validation against `checksums.json` before `joblib.load()`. |
+| `test_sec_06` | **Model SHA-256 Checksum Verification** | Enforces pre-deserialization validation against `checksums.json` before `load_pickle()` and `load_xgboost_json()`. |
 | `test_sec_07` | **Privacy Identifier Separation** | Verifies primary keys (`Student_ID`, `user_id`) are stripped from ML feature pipelines. |
 | `test_sec_08` | **Container Least-Privilege & Dockerignore** | Validates non-root `USER dlsm` (UID 1001), container `HEALTHCHECK`, and `.dockerignore`. |
 | `test_sec_09` | **CI Permissions Audit** | Enforces least-privilege `permissions: contents: read` across GitHub Actions workflows. |
