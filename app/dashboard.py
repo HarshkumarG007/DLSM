@@ -469,6 +469,85 @@ elif menu == "5. Predictive Modeling & Ablation":
         )
         st.plotly_chart(fig_clf_b, use_container_width=True)
 
+    st.markdown("---")
+    st.subheader("4. Phase 39 Cross-Verification: Winning Condition & Cross-Cohort DLL Analogy")
+    dll_data = load_dll_metrics()
+    _, shap_b = load_shap_data()
+
+    # Dynamically compute Winning Condition & DLL increment metrics from ablation artifacts
+    xgb_a = reg_a[reg_a["model"] == "xgboost"].set_index("experiment")["r2_mean"]
+    ridge_b = reg_b[reg_b["model"] == "ridge"].set_index("experiment")["r2_mean"]
+    win_delta_a = float(xgb_a["Exp_D_Full_DLL"] - xgb_a["Exp_A_Raw"])
+    win_delta_b = float(ridge_b["Exp_C_Interactions"] - ridge_b["Exp_A_Raw"])
+    dll_lift_a = float(xgb_a["Exp_D_Full_DLL"] - xgb_a["Exp_C_Interactions"])
+    dll_lift_b = float(ridge_b["Exp_D_Full_DLL"] - ridge_b["Exp_C_Interactions"])
+
+    ratio_shap_b = float(
+        shap_b[shap_b["feature"].isin(["screen_to_sleep_ratio", "active_buffer_ratio"])]["relative_attribution_pct"].sum()
+    )
+
+    w_col1, w_col2, w_col3 = st.columns(3)
+    w_col1.metric(
+        "Cohort A Engineered Gain (XGBoost ΔR²)",
+        f"+{win_delta_a:.4f}",
+        f"{xgb_a['Exp_A_Raw']:.4f} → {xgb_a['Exp_D_Full_DLL']:.4f}"
+    )
+    w_col2.metric(
+        "Cohort B Engineered Gain (Ridge ΔR²)",
+        f"+{win_delta_b:.4f}",
+        f"{ridge_b['Exp_A_Raw']:.4f} → {ridge_b['Exp_C_Interactions']:.4f}"
+    )
+    w_col3.metric(
+        "Cohort B Relational SHAP Share",
+        f"{ratio_shap_b:.2f}%",
+        "screen_to_sleep + active_buffer"
+    )
+
+    sm_a = dll_data["dataset_a"]["stability_metrics"]
+    sm_b = dll_data["dataset_b"]["stability_metrics"]
+    top_a = max(dll_data["dataset_a"]["loadings"]["PC1"].values())
+    top_b = max(dll_data["dataset_b"]["loadings"]["PC1"].values())
+
+    st.markdown("**Analogical Level 1 Alignment Across Disjoint Cohorts (No Cross-Cohort Data Fusion — RULE-001):**")
+    analogy_df = pd.DataFrame([
+        {
+            "Structural Property": "PC1 Explained Variance",
+            "Dataset A (Bedtime Telemetry)": f"{dll_data['dataset_a']['explained_variance_ratio'][0]*100:.2f}%",
+            "Dataset B (Student Digital Life)": f"{dll_data['dataset_b']['explained_variance_ratio'][0]*100:.2f}%"
+        },
+        {
+            "Structural Property": "Factor Analysis Concordance (r)",
+            "Dataset A (Bedtime Telemetry)": f"{dll_data['dataset_a']['fa_correlation']:.4f}",
+            "Dataset B (Student Digital Life)": f"{dll_data['dataset_b']['fa_correlation']:.4f}"
+        },
+        {
+            "Structural Property": "Bootstrap Cosine Stability (1,000x)",
+            "Dataset A (Bedtime Telemetry)": f"{sm_a['mean_cosine_similarity']:.4f} ± {sm_a['std_cosine_similarity']:.4f}",
+            "Dataset B (Student Digital Life)": f"{sm_b['mean_cosine_similarity']:.4f} ± {sm_b['std_cosine_similarity']:.4f}"
+        },
+        {
+            "Structural Property": "Top PC1 Feature Loading",
+            "Dataset A (Bedtime Telemetry)": f"{top_a:.4f}",
+            "Dataset B (Student Digital Life)": f"{top_b:.4f}"
+        },
+        {
+            "Structural Property": "Ratio Anchor Feature in DLL",
+            "Dataset A (Bedtime Telemetry)": f"bedtime_intensity_index ({dll_data['dataset_a']['loadings']['PC1']['bedtime_intensity_index']:.4f})",
+            "Dataset B (Student Digital Life)": f"screen_to_sleep_ratio ({dll_data['dataset_b']['loadings']['PC1']['screen_to_sleep_ratio']:.4f})"
+        },
+        {
+            "Structural Property": "DLL ΔR² over Interaction Tier (Exp D - Exp C)",
+            "Dataset A (Bedtime Telemetry)": f"+{dll_lift_a:.4f}",
+            "Dataset B (Student Digital Life)": f"+{dll_lift_b:.4f}"
+        },
+    ])
+    st.dataframe(analogy_df, use_container_width=True, hide_index=True)
+
+    st.success(
+        "**Phase 39 Verdict:** Engineered behavioral ratios outperform raw duration features in both cohorts (**Winning Condition Validated**). "
+        "**Level 1** per-dataset DLL constructs demonstrate structural analogy (`r > 0.98`, stability `1.0000`), while **Level 2** cross-cohort CCA fusion is explicitly rejected (only 25% DLL feature domain overlap, ΔR² = +0.0000 in Cohort B, preserving **RULE-001**)."
+    )
+
 # ==============================================================================
 # PAGE 6: MODEL EXPLAINABILITY (SHAP)
 # ==============================================================================

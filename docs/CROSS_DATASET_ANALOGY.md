@@ -107,7 +107,7 @@ Perhaps the most striking structural analogy is that **both DLLs are anchored by
 
 | Dataset | Ratio Feature | SHAP Attribution | Role in DLL |
 |---|---|---|---|
-| Dataset A | `bedtime_intensity_index` (BII = phone_min × brightness × arousal_weight) | ~57% of SHAP attribution | Top-2 PC1 loading (0.5682) |
+| Dataset A | `bedtime_intensity_index` (BII = phone_min × brightness × arousal_weight) | 2.79% in fatigue SHAP (`sleep_latency_ratio` leads at 34.98%) | Top-2 PC1 loading (0.5682) |
 | Dataset B | `screen_to_sleep_ratio` (SSR = digital_hours / sleep_hours) | 37.09% of SHAP attribution | Top-2 PC1 loading (0.5607) |
 
 Both ratios measure the **relative proportion** of digital exposure against restorative capacity. This is the DLSM's central thesis: *it is not how many hours of screen time you consume, but how those hours relate to your sleep budget*.

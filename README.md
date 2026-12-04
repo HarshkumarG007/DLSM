@@ -3,7 +3,7 @@
 
 [![Python Version](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Tests Passing](https://img.shields.io/badge/pytest-32%2F32%20passed%20(100%25)-brightgreen.svg)]()
+[![Tests Passing](https://img.shields.io/badge/pytest-33%2F33%20passed%20(100%25)-brightgreen.svg)]()
 [![Code Style: Ruff / PEP8](https://img.shields.io/badge/code%20style-black%20%2F%20pep8-000000.svg)](https://github.com/astral-sh/ruff)
 [![Streamlit UI](https://img.shields.io/badge/Streamlit%20Cloud-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)](https://dlsm-research.streamlit.app)
 [![FastAPI](https://img.shields.io/badge/FastAPI-REST%20Microservice-009688.svg)](http://localhost:8000/docs)
@@ -50,8 +50,10 @@ Every aspect of DLSM is governed by formal engineering specifications, architect
 | **System Architecture** | [`System_Architecture.md`](System_Architecture.md) / [`docs/System_Architecture.md`](docs/System_Architecture.md) | Technical architecture, end-to-end data lifecycle, leakage prevention barriers, and decoupled cache design. | Systems Architects, Devs | ✅ Approved |
 | **Engineering Invariants** | [`Rules.md`](Rules.md) / [`docs/Rules.md`](docs/Rules.md) | The **30 Non-Negotiable Antigravity Engineering Invariants (RULE-001 to RULE-030)** and Vibe Coding lifecycle rules. | AI Agents, Contributors | ✅ Active & Binding |
 | **Visual Design System** | [`design.md`](design.md) / [`docs/design.md`](docs/design.md) | Design philosophy, HSL color tokens, typography (`Inter`, `JetBrains Mono`), Plotly templates, and Tufte standards. | UI/UX Devs, Designers | ✅ Approved |
-| **Project Execution Ledger** | [`task.md`](task.md) / [`docs/task.md`](docs/task.md) | Granular 38-phase execution checklist tracking every task from schema audit to security and preprint packaging. | Project Managers | ✅ Completed (38/38) |
+| **Project Execution Ledger** | [`task.md`](task.md) / [`docs/task.md`](docs/task.md) | Granular 39-phase execution checklist tracking every task from schema audit to security, preprint packaging, and ablation validation. | Project Managers | ✅ Completed (39/39) |
 | **Project Memory & ADRs** | [`memory.md`](memory.md) / [`docs/memory.md`](docs/memory.md) | Persistent state, 10 Architectural Decision Records (ADRs), empirical findings ledger, and bug tracker. | All Collaborators | ✅ Maintained |
+| **Cross-Dataset Analogy Note** | [`docs/CROSS_DATASET_ANALOGY.md`](docs/CROSS_DATASET_ANALOGY.md) | Formal analogical DLL alignment across disjoint cohorts and Level 2 CCA feasibility assessment (RULE-001 compliant). | Peer Reviewers, Researchers | ✅ Verified |
+| **Citation Metadata** | [`CITATION.cff`](CITATION.cff) | Machine-readable Citation File Format metadata powering GitHub's native *Cite this repository* sidebar action. | Academics, Citing Authors | ✅ Active |
 | **Academic Journal Manuscript** | [`docs/JOURNAL_ARTICLE.md`](docs/JOURNAL_ARTICLE.md) | Publication-ready scientific manuscript with abstract, theoretical background, methods, results, and discussion. | Academics, Peer Reviewers| ✅ Complete |
 | **LaTeX Academic Preprint** | [`docs/latex/manuscript.tex`](docs/latex/manuscript.tex) | Complete, submission-ready LaTeX manuscript and BibTeX bibliography for IEEE/ACM/Nature Digital Medicine. | Journal Submissions | ✅ Formatted |
 | **Preprint Deposit Dossier** | [`docs/latex/PREPRINT_SUBMISSION_METADATA.md`](docs/latex/PREPRINT_SUBMISSION_METADATA.md) | Complete copy-paste submission metadata dossier for arXiv (`cs.AI`), medRxiv (`Digital Health`), and TechRxiv. | Preprint Depositors | ✅ Verified |
@@ -69,7 +71,7 @@ Every aspect of DLSM is governed by formal engineering specifications, architect
 | **Model Cards** | [`docs/model_card.md`](docs/model_card.md) | Comprehensive ML model cards detailing inputs, training conditions, hyperparameter bounds, and metrics. | MLOps Engineers | ✅ Verified |
 | **Limitations & Threat Model** | [`docs/limitations.md`](docs/limitations.md) | Statistical threats (unmeasured confounding, cross-sectional design, ecological fallacy) and mitigations. | Ethics & Research Boards| ✅ Verified |
 | **Interactive Dashboard** | [`app/dashboard.py`](app/dashboard.py) | Full-featured 11-page Streamlit portal delivering interactive simulations, SHAP plots, and phenotype explorer. | End Users, Researchers | ✅ Live Public App |
-| **Automated Pytest Suite** | [`tests/unit/`](tests/unit/), [`tests/security/`](tests/security/) | 32 automated unit and security regression tests verifying schemas, ML pipelines, API, CLI, Docker, and privacy controls. | CI/CD Pipelines | ✅ 32/32 Passing (100%) |
+| **Automated Pytest Suite** | [`tests/unit/`](tests/unit/), [`tests/security/`](tests/security/) | 33 automated unit and security regression tests verifying schemas, ML pipelines, API, CLI, Docker, and privacy controls. | CI/CD Pipelines | ✅ 33/33 Passing (100%) |
 
 
 ---
@@ -698,6 +700,7 @@ dlsm/
 │   ├── 06_modeling.ipynb        # 4-tier ablation benchmarking and metric curves
 │   ├── 07_xai.ipynb             # Interactive SHAP summary, force, and scatter plots
 │   ├── 08_mediation.ipynb       # Bootstrap mediation path diagrams and bootstrap CIs
+│   ├── 09_ablation_validation.ipynb # Phase 39 4-tier ablation & Level 1/2 DLL cross-verification
 │   └── generate_notebooks.py    # Script to regenerate notebooks programmatically
 │
 ├── artifacts/                   # Serialized outputs, metrics, and models
@@ -734,13 +737,13 @@ dlsm/
 │   ├── task.md                  # Task Breakdown & Project Execution Checklist
 │   ├── memory.md                # Context, ADRs & History Log
 │   ├── JOURNAL_ARTICLE.md       # Full scientific manuscript for peer review
+│   ├── CROSS_DATASET_ANALOGY.md # Structural analogy & Level 2 CCA feasibility note
 │   ├── methodology.md           # Mathematical formulations for features & PCA
 │   ├── data_dictionary.md       # Semantic feature dictionary and taxonomy
 │   ├── model_card.md            # Standardized machine learning model reporting cards
 │   ├── limitations.md           # Threat model, statistical caveats & limitations
 │   ├── RED_TEAM_REPORT.md       # Comprehensive authorized red-team security assessment
 │   ├── ETHICS_IRB_PROTOCOL.md   # Formal IRB ethics protocol (45 CFR § 46, COPPA, FERPA)
-│   ├── JOURNAL_ARTICLE.md       # Complete peer-review ready academic manuscript
 │   └── latex/
 │       ├── manuscript.tex       # Two-column IEEE/Nature-styled LaTeX source
 │       ├── references.bib       # BibTeX citations with literature benchmarks
@@ -794,7 +797,7 @@ To verify that all Pandera contracts, feature transformers, bootstrap stability 
 ```bash
 pytest tests/ -v
 ```
-*(32 / 32 tests pass in ~5 seconds with 100% success rate and zero warnings)*
+*(33 / 33 tests pass with 100% success rate and zero warnings)*
 
 ### 6. Launch the Interactive Research Portal (Local)
 ```bash

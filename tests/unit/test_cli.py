@@ -66,3 +66,35 @@ def test_cli_simulate(tmp_path):
     df_sim = pd.read_csv(out_csv)
     assert len(df_sim) == 8
     assert "Cumulative_Sleep_Debt_Hours" in df_sim.columns
+
+
+def test_cli_enforces_checksum_verification(tmp_path, monkeypatch):
+    import json
+    import shutil
+    from dlsm import cli as dlsm_cli
+
+    models_copy = tmp_path / "models"
+    shutil.copytree(REPO_ROOT / "artifacts/models", models_copy)
+    # Tamper with recorded checksum for Cohort B DLL extractor
+    checksums_path = models_copy / "checksums.json"
+    checksums = json.loads(checksums_path.read_text(encoding="utf-8"))
+    checksums["dll_extractor_b.pkl"] = "0" * 64
+    checksums_path.write_text(json.dumps(checksums), encoding="utf-8")
+
+    test_csv = tmp_path / "cohort_b_test.csv"
+    out_csv = tmp_path / "cohort_b_scored.csv"
+    pd.DataFrame([{
+        "Student_ID": "TEST_002",
+        "Age": 21,
+        "Gender": "Male",
+        "Education_Level": "University",
+        "Daily_Social_Media_Hours": 4.0,
+        "Daily_AI_Tool_Usage_Hours": 2.0,
+        "Sleep_Hours": 7.0,
+        "Physical_Activity_Hours": 1.5,
+        "Physical_Health_Score": 85.0
+    }]).to_csv(test_csv, index=False)
+
+    monkeypatch.setattr(dlsm_cli, "MODELS_DIR", models_copy)
+    with pytest.raises(ValueError, match="Security Alert: Checksum mismatch"):
+        dlsm_cli.score_cohort_b(test_csv, out_csv)

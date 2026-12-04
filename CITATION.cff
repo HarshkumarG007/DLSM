@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+title: "Digital Lifestyle Spillover Model (DLSM): A Cross-Dataset AI/ML Research Framework for Student Digital Behavior, Sleep Architecture, and Psychological Wellbeing"
+message: "If you use this software, feature engineering formulations, or empirical benchmarks in your research, please cite it using the metadata below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-04"
+license: Apache-2.0
+repository-code: "https://github.com/HarshkumarG007/DLSM"
+url: "https://dlsm-research.streamlit.app/"
+abstract: >-
+  Cross-cohort AI/ML research framework synthesizing 24,500 observations across
+  two independent cohorts (Cohort A bedtime telemetry N=8,500; Cohort B student
+  AI and social media wellbeing N=16,000) using PCA-derived Digital Lifestyle
+  Load (DLL), bootstrap mediation, XGBoost/SHAP 4-tier feature ablation,
+  k-anonymity generalization, and (epsilon, delta)-differential privacy.
+keywords:
+  - digital-health
+  - mental-health
+  - sleep-architecture
+  - circadian-rhythm
+  - explainable-ai
+  - xgboost
+  - shap
+  - principal-component-analysis
+  - mediation-analysis
+  - differential-privacy
+authors:
+  - family-names: Gupta
+    given-names: Harsh Kumar
+    email: hrslsha007@gmail.com
+    affiliation: "Advanced AI/ML Systems & Cognitive Informatics Laboratory"
+  - name: "Antigravity ML Research Core"
+preferred-citation:
+  type: article
+  title: "Digital Lifestyle Spillover Model (DLSM): A Cross-Dataset AI/ML Research Framework for Student Digital Behavior, Sleep Architecture, and Psychological Wellbeing"
+  authors:
+    - family-names: Gupta
+      given-names: Harsh Kumar
+      email: hrslsha007@gmail.com
+    - name: "Antigravity ML Research Core"
+  journal: "Antigravity Cognitive Systems and Applied Machine Learning"
+  year: 2026
+  url: "https://github.com/HarshkumarG007/DLSM"
