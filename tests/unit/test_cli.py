@@ -98,3 +98,43 @@ def test_cli_enforces_checksum_verification(tmp_path, monkeypatch):
     monkeypatch.setattr(dlsm_cli, "MODELS_DIR", models_copy)
     with pytest.raises(ValueError, match="Security Alert: Checksum mismatch"):
         dlsm_cli.score_cohort_b(test_csv, out_csv)
+
+
+def test_cross_version_sklearn_preprocessor_fallback(monkeypatch):
+    from dlsm.features.engineer import DatasetBFeatureEngineer
+    from dlsm.models import pipeline as dlsm_pipeline
+
+    fe = DatasetBFeatureEngineer()
+    models_dir = REPO_ROOT / "artifacts/models"
+    dll = dlsm_pipeline.load_or_fit_dll("b", fe, models_dir)
+
+    real_load_pickle = dlsm_pipeline.load_pickle
+
+    def fake_load_pickle(path):
+        if Path(path).name == "preprocessor_dataset_b.pkl":
+            raise AttributeError("Can't get attribute '_RemainderColsList' on <module 'sklearn.compose._column_transformer'>")
+        return real_load_pickle(path)
+
+    monkeypatch.setattr(dlsm_pipeline, "load_pickle", fake_load_pickle)
+    prep = dlsm_pipeline.load_or_fit_preprocessor("b", fe, dll, models_dir)
+
+    sample = fe.transform(pd.DataFrame([{
+        "Student_ID": "TEST_003",
+        "Age": 21,
+        "Gender": "Male",
+        "Education_Level": "University",
+        "Daily_Social_Media_Hours": 4.0,
+        "Daily_AI_Tool_Usage_Hours": 2.0,
+        "Sleep_Hours": 7.0,
+        "Physical_Activity_Hours": 1.5,
+        "Physical_Health_Score": 85.0
+    }]))
+    transformed = prep.transform(dll.transform(sample))
+    assert transformed.shape == (1, 18)
+
+    def fake_tampered_pickle(path):
+        raise ValueError("Security Alert: Checksum mismatch")
+
+    monkeypatch.setattr(dlsm_pipeline, "load_pickle", fake_tampered_pickle)
+    with pytest.raises(ValueError, match="Security Alert: Checksum mismatch"):
+        dlsm_pipeline.load_or_fit_preprocessor("b", fe, dll, models_dir)

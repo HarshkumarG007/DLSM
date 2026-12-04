@@ -458,7 +458,7 @@ The assessment was executed under explicit authorization strictly against the lo
 An automated security regression test suite has been established at:
 [`tests/security/test_security_regression.py`](file:///c:/Users/Lenovo/Downloads/DLSM/tests/security/test_security_regression.py)
 
-### Test Coverage Summary (13 Passed / 13 Security Executed, 33/33 Full Suite):
+### Test Coverage Summary (13 Passed / 13 Security Executed, 34/34 Full Suite):
 
 - `test_sec_01_api_authentication_posture`: Documents unauthenticated endpoint posture & verifies strict `X-API-Key` 401 enforcement.
 - `test_sec_02_cors_configuration_hygiene`: Asserts CORS origin and credentials settings (`allow_credentials=False`).

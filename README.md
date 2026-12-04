@@ -3,7 +3,7 @@
 
 [![Python Version](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Tests Passing](https://img.shields.io/badge/pytest-33%2F33%20passed%20(100%25)-brightgreen.svg)]()
+[![Tests Passing](https://img.shields.io/badge/pytest-34%2F34%20passed%20(100%25)-brightgreen.svg)]()
 [![Code Style: Ruff / PEP8](https://img.shields.io/badge/code%20style-black%20%2F%20pep8-000000.svg)](https://github.com/astral-sh/ruff)
 [![Streamlit UI](https://img.shields.io/badge/Streamlit%20Cloud-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)](https://dlsm-research.streamlit.app)
 [![FastAPI](https://img.shields.io/badge/FastAPI-REST%20Microservice-009688.svg)](http://localhost:8000/docs)
@@ -72,7 +72,7 @@ Every aspect of DLSM is governed by formal engineering specifications, architect
 | **Model Cards** | [`docs/model_card.md`](docs/model_card.md) | Comprehensive ML model cards detailing inputs, training conditions, hyperparameter bounds, and metrics. | MLOps Engineers | ✅ Verified |
 | **Limitations & Threat Model** | [`docs/limitations.md`](docs/limitations.md) | Statistical threats (unmeasured confounding, cross-sectional design, ecological fallacy) and mitigations. | Ethics & Research Boards| ✅ Verified |
 | **Interactive Dashboard** | [`app/dashboard.py`](app/dashboard.py) | Full-featured 12-page Streamlit portal delivering interactive simulations, SHAP radar charts, ablation validation, and phenotype explorer. | End Users, Researchers | ✅ Live Public App |
-| **Automated Pytest Suite** | [`tests/unit/`](tests/unit/), [`tests/security/`](tests/security/) | 33 automated unit and security regression tests verifying schemas, ML pipelines, API, CLI, Docker, and privacy controls. | CI/CD Pipelines | ✅ 33/33 Passing (100%) |
+| **Automated Pytest Suite** | [`tests/unit/`](tests/unit/), [`tests/security/`](tests/security/) | 34 automated unit and security regression tests verifying schemas, ML pipelines, API, CLI, Docker, and privacy controls. | CI/CD Pipelines | ✅ 34/34 Passing (100%) |
 
 
 ---
@@ -799,7 +799,7 @@ To verify that all Pandera contracts, feature transformers, bootstrap stability 
 ```bash
 pytest tests/ -v
 ```
-*(33 / 33 tests pass with 100% success rate and zero warnings)*
+*(34 / 34 tests pass with 100% success rate and zero warnings)*
 
 ### 6. Launch the Interactive Research Portal (Local)
 ```bash

@@ -20,7 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Academic Preprint, Ethics & Citation Infrastructure:**
   - Full journal manuscript (`docs/JOURNAL_ARTICLE.md`), two-column LaTeX manuscript (`docs/latex/manuscript.tex`), self-contained Overleaf/preprint archive (`docs/latex/dlsm_preprint_package.zip`), and automated GitHub Actions LaTeX PDF compilation (`.github/workflows/manuscript.yml`).
   - Preprint submission dossier (`docs/latex/PREPRINT_SUBMISSION_METADATA.md`), cross-cohort analogy note (`docs/CROSS_DATASET_ANALOGY.md`), validation notebook (`notebooks/09_ablation_validation.ipynb`), formal IRB/ethics protocol (`docs/ETHICS_IRB_PROTOCOL.md`), `SECURITY.md`, and `CITATION.cff`.
-- **Automated Quality & Security Assurance:** 33 automated unit and security regression tests passing across `tests/unit/` and `tests/security/`.
+- **Automated Quality & Security Assurance:** 34 automated unit and security regression tests passing across `tests/unit/` and `tests/security/`.
 
 ### Changed
 - Eliminated Dataset A sleep-debt definitional leakage by excluding nocturnal sleep metrics from classification feature sets (`RULE-014`).
